@@ -38,13 +38,13 @@
 powershell -ExecutionPolicy Bypass -File server.ps1
 ```
 
-Сайт — на http://localhost:5173. Чтобы пересобрать страницы, во втором окне запустите
+Сайт — на http://localhost:5181. Чтобы пересобрать страницы, во втором окне запустите
 
 ```
 powershell -ExecutionPolicy Bypass -File tools/save-server.ps1 -Root .
 ```
 
-и откройте http://localhost:5173/tools/build.html.
+и откройте http://localhost:5181/tools/build.html.
 
 ## Заявки с формы
 

@@ -54,6 +54,9 @@
    ]
   },
   "vedenie-sotssetey-pod-klyuch": { "items": [{ "name": "Ведение соцсетей под ключ", "price": "от 150 000 ₽", "unit": "в месяц" }] },
+  "vk-klipy": { "items": [{ "name": "Ролик для VK Клипов", "price": "от 15 000 ₽", "unit": "за ролик" }] },
+  "roliki-dzen": { "items": [{ "name": "Ролик для Дзена", "price": "от 15 000 ₽", "unit": "за ролик" }] },
+  "it-reshenie-dlya-zastroyshchikov": { "items": [{ "name": "IT-решение для застройщика", "price": "от 150 000 ₽" }] },
   "posevy-v-sotsialnykh-setyakh": {
    "items": [
     { "name": "Размещение в паблике", "price": "3 000 ₽", "unit": "за паблик: организация, отчёт, документы" },
@@ -61,5 +64,13 @@
     { "name": "Работа с блогером", "price": "25 000 ₽", "unit": "за блогера на бартере; на коммерческой основе — бюджет + 27%" }
    ]
   }
+ },
+ "_tiles": "Prices on the service tiles of section pages (client edits 03.12.2026).",
+ "tiles": {
+  "kontekstnaya-reklama": "от 30 000 ₽", "target-reklama": "от 30 000 ₽", "mediynaya-reklama": "от 30 000 ₽", "programmatic-reklama": "от 50 000 ₽",
+  "seo": "от 50 000 ₽", "prodvizhenie-v-google": "от 50 000 ₽", "audit-sayta": "от 35 000 ₽", "prodvizhenie-v-yandeks": "от 50 000 ₽",
+  "vedenie-sotssetey-pod-klyuch": "от 150 000 ₽", "posevy-v-sotsialnykh-setyakh": "от 3 000 ₽", "vk-klipy": "от 15 000 ₽", "roliki-dzen": "от 15 000 ₽",
+  "informatsionnaya-podderzhka-sayta": "от 33 000 ₽", "tekhnicheskaya-podderzhka-sayta": "от 33 000 ₽",
+  "it-reshenie-dlya-zastroyshchikov": "от 150 000 ₽", "landing-page": "от 50 000 ₽", "internet-magaziny": "от 300 000 ₽"
  }
 }

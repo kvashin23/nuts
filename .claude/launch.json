@@ -4,8 +4,8 @@
     {
       "name": "nuts",
       "runtimeExecutable": "powershell",
-      "runtimeArgs": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "server.ps1", "-Port", "5173"],
-      "port": 5173
+      "runtimeArgs": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "server.ps1", "-Port", "5181"],
+      "port": 5181
     },
     {
       "name": "save-server",

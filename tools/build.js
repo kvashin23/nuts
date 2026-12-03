@@ -210,7 +210,9 @@ function priceSet(key) {
   const pack = p.packs ? PRICES.packs[p.packs] : null;
   return { items: [...(pack ? pack.items : []), ...(p.items || []), ...(p.extra || [])], note: p.note || (pack && pack.note) || '', more: p.more };
 }
-const priceBlock = set => `<div class="prices"><div class="prices__grid">${set.items.map(i => `<div class="price-card${i.hit ? ' is-hit' : ''}"><span class="price-card__name">${esc(i.name)}</span><b class="price-card__price">${esc(i.price).replace(/(\d) (?=\d)/g, '$1 ').replace(/ ₽/g, ' ₽')}</b>${i.unit ? `<span class="price-card__unit">${esc(i.unit)}</span>` : ''}</div>`).join('')}</div>${set.note ? `<p class="prices__note">${esc(set.note)}</p>` : ''}${set.more ? `<p class="prices__more"><a href="${SVC_URL(set.more)}">Пакеты SEO с технической поддержкой →</a></p>` : ''}</div>`;
+const priceBlock = set => `<div class="prices"><div class="prices__grid">${set.items.map(i => `<div class="price-card${i.hit ? ' is-hit' : ''}"><span class="price-card__name">${esc(i.name)}</span><b class="price-card__price">${esc(i.price).replace(/ /g, ' ')}</b>${i.unit ? `<span class="price-card__unit">${esc(i.unit)}</span>` : ''}</div>`).join('')}</div>${set.note ? `<p class="prices__note">${esc(set.note)}</p>` : ''}${set.more ? `<p class="prices__more"><a href="${SVC_URL(set.more)}">Пакеты SEO с технической поддержкой →</a></p>` : ''}</div>`;
+// price line on a service tile (data/prices.json, "tiles")
+const tilePrice = key => { const t = PRICES && PRICES.tiles && PRICES.tiles[key]; return t ? `<div class="kind__price">${esc(t).replace(/ /g, ' ')}</div>` : ''; };
 function insertPrices(root, key) {
   const set = priceSet(key);
   if (!set) return;
@@ -236,6 +238,124 @@ function chapters(html, firstTitle) {
 const shy = text => esc(text); // client edits 25.11: no word breaks in headings at all — main.js shrinks long words instead
 // the old CMS glued the project props and buttons onto the task text
 const cleanTask = t => (t || '').replace(/\s*(Сфера|Сайт|Дата)\s.*$/s, '').replace(/\s*(Заказать проект|Задать вопрос).*$/s, '').trim();
+/* ---------- case texts: layout fixes on top of the 1:1 import (client edits 03.12) ---------- */
+// cases whose subheadings become chapters ("вынести заголовки в H2")
+const PROMOTE_H3 = new Set(['razrabotka-sayta-dlya-the-coffee-soldiers', 'razrabotka-sayta-golosovaniya-doroga-na-yaltu', 'sayt-dlya-event-agenstva-big-show-company']);
+// point fixes by case: [selector-free text match → action]
+const CASE_DOM = {
+  'prodvizhenie-sayta-shelby-limited': root => { const f = root.querySelector('figure'); if (f) f.remove(); },               // the logo picture
+  'prodvizhenie-sayta-salona-krasoty-colba': root => promoteP(root, /^Внезапные сложности$/),
+  'kompleksnoe-prodvizhenie-bara-videosalon-zakryt': root => {
+    // video titles ("Мастер и Маргарита") sit right before their videos — they become H3
+    [...root.children].forEach(n => { if (n.tagName === 'P' && n.nextElementSibling && mediaOf(n.nextElementSibling.cloneNode(true)) && txt(n).length <= 70 && !/[.!?]$/.test(txt(n))) promoteNode(n); });
+  },
+  'obrashcheniya-po-36-rubley-v-nishe-fitnes-klub': root => {
+    // first-month results per source → 4 cards
+    const ps = [...root.querySelectorAll('p')].filter(p => /Обращения:\s*\d/.test(p.textContent));
+    if (ps.length) {
+      const all = ps.map(txt).join(' ');
+      const re = /(Я\.Директ|Google Ads|Facebook|ИТОГО:?)\s*Обращения:\s*(\d+)\s*CPL:\s*([\d\s ]+₽)/g;
+      const cards = [...all.matchAll(re)].map(m => statCard(m[1].replace(/:$/, ''), [['Обращения', m[2]], ['CPL', m[3]]], /ИТОГО/.test(m[1])));
+      const rest = all.replace(re, '').trim();
+      const box = document.createElement('div'); box.innerHTML = `<div class="stat-cards">${cards.join('')}</div>${rest ? `<p>${esc(rest)}</p>` : ''}`;
+      ps[0].before(...box.childNodes); ps.forEach(p => p.remove());
+    }
+    // MyTarget monthly results → 3 cards
+    const start = [...root.querySelectorAll('p')].find(p => /^Итоги апрель/.test(txt(p)));
+    if (start) {
+      const group = []; let n = start;
+      while (n && n.tagName === 'P' && !/Пару примеров/.test(txt(n))) { group.push(n); n = n.nextElementSibling; }
+      const all = group.map(txt).join(' ');
+      const re = /Итоги\s+(\S+?):\s*Потрачено(\s*с НДС)?\s*[=:]\s*([\d\s ]+₽)\s*Лиды\s*[=:]\s*(\d+)\s*CPL\s*[=:]\s*([\d\s ]+₽)/g;
+      const cards = [...all.matchAll(re)].map(m => statCard('Итоги: ' + m[1], [['Потрачено' + (m[2] || ''), m[3]], ['Лиды', m[4]], ['CPL', m[5]]]));
+      if (cards.length) { const box = document.createElement('div'); box.className = 'stat-cards stat-cards--3'; box.innerHTML = cards.join(''); start.before(box); group.forEach(p => p.remove()); }
+    }
+  },
+};
+const txt = n => (n ? n.textContent.replace(/\s+/g, ' ').trim() : '');
+const statCard = (title, rows, hot) => `<div class="stat-card${hot ? ' is-hot' : ''}"><b>${esc(title)}</b>${rows.map(([k, v]) => `<span><i>${esc(k)}</i>${esc(v.trim())}</span>`).join('')}</div>`;
+const promoteNode = (n, tag = 'H3') => { const h = document.createElement(tag); h.textContent = txt(n); n.replaceWith(h); return h; };
+const promoteP = (root, re) => [...root.querySelectorAll('p')].filter(p => re.test(txt(p))).forEach(p => promoteNode(p));
+// a node made only of pictures / videos → the figures it should become slides of (or null)
+function mediaOf(n) {
+  if (!n || n.nodeType !== 1) return null;
+  const onlyMedia = el => { const c = el.cloneNode(true); c.querySelectorAll('figcaption').forEach(x => x.remove()); return !txt(c) && el.querySelector('img, iframe'); };
+  if (n.tagName === 'FIGURE' && n.classList.contains('figure-row')) {
+    const cap = n.querySelector(':scope > figcaption');
+    return [...n.querySelectorAll('img')].map((img, i, all) => { const f = document.createElement('figure'); f.appendChild(img); if (cap && i === all.length - 1) f.appendChild(cap); return f; });
+  }
+  if (n.tagName === 'FIGURE' && n.querySelector('img, iframe')) return [n];
+  if (n.tagName === 'DIV' && n.classList.contains('embed')) { const f = document.createElement('figure'); f.className = 'figure-embed'; f.appendChild(n); return [f]; }
+  if ((n.tagName === 'DIV' && n.classList.contains('table-wrap')) || n.tagName === 'TABLE' || n.tagName === 'P') {
+    if (!onlyMedia(n)) return null;
+    // a table (or paragraph) of pictures/videos: one slide per picture or video
+    return [...n.querySelectorAll('figure, .embed, img')].filter(el => !el.parentElement.closest('figure, .embed') || el.tagName === 'FIGURE').filter((el, i, arr) => !arr.some(o => o !== el && o.contains(el))).map(el => {
+      if (el.tagName === 'FIGURE') return el;
+      const f = document.createElement('figure'); if (el.classList.contains('embed')) f.className = 'figure-embed'; f.appendChild(el); return f;
+    });
+  }
+  return null;
+}
+const isLabel = n => n && n.nodeType === 1 && n.tagName === 'P' && !n.querySelector('img, iframe') && txt(n).length > 0 && txt(n).length <= 220;
+const slider = slides => `<div class="mslider" role="region" aria-roledescription="carousel" aria-label="Галерея"><div class="mslider__viewport"><div class="mslider__track">${slides.map(s => { s.classList.add('mslider__slide'); s.querySelectorAll('iframe').forEach(f => f.removeAttribute('loading')); return s.outerHTML; }).join('')}</div></div><div class="mslider__bar"><button type="button" class="mslider__btn mslider__btn--prev" aria-label="Предыдущий слайд">←</button><span class="mslider__count">1 / ${slides.length}</span><button type="button" class="mslider__btn mslider__btn--next" aria-label="Следующий слайд">→</button></div></div>`;
+function enhanceCase(html, slug) {
+  const root = document.createElement('div'); root.innerHTML = html;
+  // tables of contents: lists of in-page links (with their "Оглавление" label or chapter)
+  root.querySelectorAll('ul, ol').forEach(l => {
+    if (!root.contains(l)) return;
+    const links = [...l.querySelectorAll('a')];
+    if (links.length < 2 || !links.every(a => /^#/.test(a.getAttribute('href') || ''))) return;
+    if (txt(l).length > links.map(txt).join(' ').length + l.querySelectorAll('li').length * 3 + 5) return;
+    const prev = l.previousElementSibling;
+    if (prev && /^(оглавление|содержание):?$/i.test(txt(prev))) prev.remove();
+    l.remove();
+  });
+  [...root.querySelectorAll('h2, h3, p')].filter(h => /^(оглавление|содержание):?$/i.test(txt(h))).forEach(h => h.remove());
+  // links inside headings (old anchor links) → plain text
+  root.querySelectorAll('h2 a, h3 a, h4 a').forEach(a => a.replaceWith(...a.childNodes));
+  // old "Заказать … / Оформить заявку" strips
+  root.querySelectorAll('table').forEach(t => { if (t.rows.length === 1 && t.rows[0].cells.length === 2 && /заявк|заказать/i.test(t.textContent) && !t.querySelector('img, iframe')) (t.closest('.table-wrap') || t).remove(); });
+  // paragraphs typed as "• item" → a real list
+  let run = [];
+  const flushList = () => { if (run.length > 1) { const ul = document.createElement('ul'); run[0].before(ul); run.forEach(p => { const li = document.createElement('li'); li.innerHTML = p.innerHTML.replace(/^(\s|&nbsp;)*[•·](\s|&nbsp;)*/, '').replace(/(\s|&nbsp;)+$/, ''); ul.appendChild(li); p.remove(); }); } run = []; };
+  [...root.children].forEach(n => { if (n.tagName === 'P' && /^\s*[•·]/.test(n.textContent)) run.push(n); else flushList(); });
+  flushList();
+  // headings: an empty section heading (h3 right before another heading) is a chapter; some cases want all h3 as chapters
+  [...root.querySelectorAll('h3')].forEach(h => { const n = h.nextElementSibling; if (PROMOTE_H3.has(slug) || (n && /^H[23]$/.test(n.tagName))) promoteNode(h, 'H2'); });
+  if (CASE_DOM[slug]) CASE_DOM[slug](root);
+  // pictures and videos in a row (not divided by text) → one slider; a short line between them is the next slide's caption
+  // (decided on copies: a lone picture or video table is left exactly as it was)
+  const caption = (fig, text) => { if (!fig.querySelector('figcaption')) { const c = document.createElement('figcaption'); c.textContent = text; fig.appendChild(c); } };
+  let cur = null, label = null;
+  const flush = () => {
+    if (cur && cur.count > 1) {
+      const first = cur.items[0].node;
+      const lead = cur.labels && isLabel(first.previousElementSibling) ? first.previousElementSibling : null;
+      const slides = [], gone = [];
+      cur.items.forEach((it, k) => {
+        const ms = mediaOf(it.node);
+        if (it.label) { caption(ms[0], txt(it.label)); gone.push(it.label); }
+        if (k === 0 && lead) { caption(ms[0], txt(lead)); gone.push(lead); }
+        slides.push(...ms); gone.push(it.node);
+      });
+      const box = document.createElement('div'); box.innerHTML = slider(slides);
+      (lead || first).before(box.firstChild); gone.forEach(n => n.remove());
+    }
+    cur = null; label = null;
+  };
+  [...root.children].forEach(n => {
+    const m = mediaOf(n.cloneNode(true));
+    if (m && m.length) {
+      if (!cur) cur = { items: [], count: 0, labels: 0 };
+      cur.items.push({ node: n, label }); if (label) cur.labels++;
+      label = null; cur.count += m.length;
+    } else if (cur && !label && isLabel(n)) label = n;
+    else flush();
+  });
+  flush();
+  return root.innerHTML;
+}
+
 // client edits 25.11: typos fixed on top of the 1:1 case texts (the old site has them too)
 const CASE_FIXES = {
   'obrashcheniya-po-36-rubley-v-nishe-fitnes-klub': [['450-650 ₽.На данный момент', '450-650 ₽. На данный момент'], ['Фитнес-кубы', 'Фитнес-клубы']],
@@ -561,7 +681,7 @@ async function buildCases() {
     const desc = cut([task, firstText(normalize(c.html, true))].filter(Boolean).join(" "), 160) || cut(strip(c.html), 160);
     let main = await custom(path);
     if (!main) {
-      const body = fixAlts(normalize(c.html, true), c.title);
+      const body = fixAlts(enhanceCase(normalize(c.html, true), c.slug), c.title);
       const list = chapters(body, 'О проекте');
       const facts = [['Направление', CASE_CATS[c.cat]], ...Object.entries(c.props)].filter(([, v]) => v);
       const sameCat = cases.filter(x => x.cat === c.cat && x !== c);
@@ -637,7 +757,7 @@ ${subs.length ? `<section class="section section--light" style="margin-top:clamp
     <a class="kind" href="services/${x.slug}.html" data-cursor="hover">
       <span class="kind__ico">${String(i + 1).padStart(2, '0')}</span>
       <h3>${esc(x.title)}</h3>
-      <p>${esc(cut(firstText(normalize(x.html)), 130))}</p>
+      <p>${esc(cut(firstText(normalize(x.html)), 130))}</p>${tilePrice(x.slug)}
       <div class="kind__term"><span>Подробнее</span><b>→</b></div>
     </a>`).join('')}
   </div>
@@ -653,7 +773,7 @@ ${siblings.length ? `<section class="section" style="padding-top:0">
     <a class="kind" href="services/${x.slug}.html">
       <span class="kind__ico">${String(i + 1).padStart(2, '0')}</span>
       <h3>${esc(x.title)}</h3>
-      <p>${esc(cut(firstText(cleanService(normalize(x.html), x.slug)), 130))}</p>
+      <p>${esc(cut(firstText(cleanService(normalize(x.html), x.slug)), 130))}</p>${tilePrice(x.slug)}
       <div class="kind__term"><span>Подробнее</span><b>→</b></div>
     </a>`).join('')}
   </div>
@@ -904,6 +1024,7 @@ function buildHome(home) {
   home = relink(home, 0)
     .replace(/<a href="#services"( data-cursor="hover")?>Услуги<\/a>/g, '<a href="services/"$1>Услуги</a>')
     .replace(/<a href="#about"( data-cursor="hover")?>О нас<\/a>/g, '<a href="company/"$1>О нас</a>')
+    .replace(/<a href="#cases"( data-cursor="hover")?>Кейсы<\/a>/g, '<a href="projects/"$1>Кейсы</a>') // menu → the cases page, not the home block
     .replace(/Все проекты — \d+\+?/, `Все проекты — ${D.cases.length}`)
     .replace(/ target="_blank" rel="noopener"( class="(?:case|post)[^"]*")/g, '$1');
   home = home.replace(/(href|src)="((?:css|js)\/[^"?]+)(?:\?v=[^"]*)?"/g, (m, a, f) => `${a}="${f}?v=${VER}"`);

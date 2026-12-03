@@ -18,8 +18,8 @@
   <meta name="theme-color" content="#0d0d0d">
   <script>document.documentElement.classList.add('intro-wait');setTimeout(function(){document.documentElement.classList.remove('intro-wait')},4000)</script>
   <link rel="stylesheet" href="../../../vendor/fonts/fonts.css">
-  <link rel="stylesheet" href="../../../css/style.css?v=mwzkky5w">
-  <link rel="stylesheet" href="../../../css/pages.css?v=mwzkky5w">
+  <link rel="stylesheet" href="../../../css/style.css?v=mx76pzjk">
+  <link rel="stylesheet" href="../../../css/pages.css?v=mx76pzjk">
   <link rel="icon" href="../../../favicon.ico" sizes="any">
   <link rel="icon" href="../../../assets/logo-mark.png" type="image/png">
   <link rel="apple-touch-icon" href="../../../assets/apple-touch-icon.png">
@@ -70,24 +70,7 @@
 
 <section class="chapters">
   <article class="chapter">
-    <div class="chapter__head"><span class="chapter__n">01</span><h2>Оглавление</h2></div>
-    <div class="chapter__body prose"><ol>
-	<li><a href="#client">Клиент</a></li>
-	<li><a href="#task">Задача</a></li>
-	<li><a href="#analyze">Аналитика</a></li>
-	<li><a href="#design">Дизайн</a></li>
-	<li> <a href="#stack">Используемый стек</a>
-	<ul>
-		<li><a href="#stack-server">Серверная часть</a></li>
-		<li><a href="#stack-client">Клиентская часть</a></li>
-	</ul>
- </li>
-	<li><a href="#develop">Функциональность</a></li>
-	<li> <a href="#end">Заключение</a> </li>
-</ol></div>
-  </article>
-  <article class="chapter">
-    <div class="chapter__head"><span class="chapter__n">02</span><h2>Клиент</h2></div>
+    <div class="chapter__head"><span class="chapter__n">01</span><h2>Клиент</h2></div>
     <div class="chapter__body prose"><p>
 	 «Девелопмент-Юг» — одна из крупнейших строительных корпораций России с 30-летней историей и настоящий инициатор прогрессивных решений в сфере недвижимости. «Девелопмент-Юг» первой внедрила монолитно-каркасную технологию строительства, банковское проектное финансирование, новые форматы жилья: от smart-квартир до урбан-вилл и квартир с террасами.&nbsp;
 </p><p>
@@ -103,25 +86,25 @@
 </p></div>
   </article>
   <article class="chapter">
-    <div class="chapter__head"><span class="chapter__n">03</span><h2>Задача</h2></div>
+    <div class="chapter__head"><span class="chapter__n">02</span><h2>Задача</h2></div>
     <div class="chapter__body prose"><p>
 	 Разработать внутреннюю торговую платформу для публикации тендеров, подачи предложений и взаимодействия с подрядчиками. Система должна поддерживать регистрацию организаций, аккредитацию, управление пользователями внутри компании и полный цикл работы с тендерами — от публикации до принятия решения.
 </p></div>
   </article>
   <article class="chapter">
-    <div class="chapter__head"><span class="chapter__n">04</span><h2>Аналитика</h2></div>
+    <div class="chapter__head"><span class="chapter__n">03</span><h2>Аналитика</h2></div>
     <div class="chapter__body prose"><p>
 	 У нас уже был опыт создания подобных платформ — в частности, <a href="../../../projects/web-razraborka/razrabotka-ploshchadki-po-zakupkam-dlya-sk-semya/">электронной торговой системы для СК «Семья»</a>.&nbsp;Мы учли особенности внутренних регламентов «Девелопмент-Юг» и зафиксировали&nbsp;элементы, требующие доработки. Например,&nbsp;возможность зарегистрировать сразу несколько пользователей от одной организации и гибко управлять их правами доступа.
 </p></div>
   </article>
   <article class="chapter">
-    <div class="chapter__head"><span class="chapter__n">05</span><h2>Дизайн</h2></div>
+    <div class="chapter__head"><span class="chapter__n">04</span><h2>Дизайн</h2></div>
     <div class="chapter__body prose"><p>
 	 Базой для интерфейса стал проверенный стек Vuetify, который мы уже применяли в других системах. Мы адаптировали компоненты, сфокусировавшись на удобстве и предсказуемости взаимодействия.
 </p><figure><img src="../../../assets/content/377148b06291858fbeca274d65428a46.jpg" alt="Разработка электронной системы тендеров для корпорации «Девелопмент-Юг»" loading="lazy"></figure></div>
   </article>
   <article class="chapter">
-    <div class="chapter__head"><span class="chapter__n">06</span><h2>Используемый стек</h2></div>
+    <div class="chapter__head"><span class="chapter__n">05</span><h2>Используемый стек</h2></div>
     <div class="chapter__body prose"><h3>Серверная часть</h3><p>
 	 В основе бэкенда используется наш привычный стек: Laravel + REST API, что позволило нам быстро развернуть стабильную архитектуру и сосредоточиться на бизнес-логике.&nbsp;Основные приоритеты — надежность и предсказуемое поведение системы при высокой нагрузке.
 </p><p>
@@ -156,7 +139,7 @@
 </ul><figure><img src="../../../assets/content/e34bdee1bcfd86bbc83e51f4270c6108.jpg" alt="Разработка электронной системы тендеров для корпорации «Девелопмент-Юг»" loading="lazy"></figure></div>
   </article>
   <article class="chapter">
-    <div class="chapter__head"><span class="chapter__n">07</span><h2>Функциональность</h2></div>
+    <div class="chapter__head"><span class="chapter__n">06</span><h2>Функциональность</h2></div>
     <div class="chapter__body prose"><p><strong>Регистрация и доступ</strong></p><p>
  Регистрация защищена Re-Captcha, требует подтверждения по email. </p><p>
  В зависимости от статуса аккаунта пользователю могут быть доступны или недоступны определенные функции — это всегда наглядно отображается в баннере в шапке.</p><figure><img src="../../../assets/content/11abe6b1f9ea2970bdbcfb7ff261aec9.jpg" alt="Разработка электронной системы тендеров для корпорации «Девелопмент-Юг»" loading="lazy"></figure><p>
@@ -171,14 +154,14 @@
 	 — Он может приглашать коллег по email — на указанный адрес приходит письмо с инструкциями для подключения<br>
 	 — Приглашенные сотрудники получают роль обычных участников: они могут&nbsp;участвовать в торгах, но не имеют доступа к настройкам организации<br>
 	 — Владелец может передать свои права другому сотруднику
-</p><figure><img src="../../../assets/content/33c131456925c6f18fd64fcfb73b07c7.jpg" alt="Разработка электронной системы тендеров для корпорации «Девелопмент-Юг»" loading="lazy"></figure><figure><img src="../../../assets/content/eca90e42a7e47f16ac9aee97abde0ddc.jpg" alt="Разработка электронной системы тендеров для корпорации «Девелопмент-Юг»" loading="lazy"></figure><p><strong>Роли в системе<br>
+</p><div class="mslider" role="region" aria-roledescription="carousel" aria-label="Галерея"><div class="mslider__viewport"><div class="mslider__track"><figure class="mslider__slide"><img src="../../../assets/content/33c131456925c6f18fd64fcfb73b07c7.jpg" alt="Разработка электронной системы тендеров для корпорации «Девелопмент-Юг»" loading="lazy"></figure><figure class="mslider__slide"><img src="../../../assets/content/eca90e42a7e47f16ac9aee97abde0ddc.jpg" alt="Разработка электронной системы тендеров для корпорации «Девелопмент-Юг»" loading="lazy"></figure></div></div><div class="mslider__bar"><button type="button" class="mslider__btn mslider__btn--prev" aria-label="Предыдущий слайд">←</button><span class="mslider__count">1 / 2</span><button type="button" class="mslider__btn mslider__btn--next" aria-label="Следующий слайд">→</button></div></div><p><strong>Роли в системе<br>
  </strong>Администратор: полные права на управление: он может изменить или восстановить доступ любому пользователю; удалить неактуальные аккаунты; переназначить роль, если сотрудник уволился; вручную откорректировать коммерческое предложение.</p><p>
  Организатор: создает и публикует новые тендеры. Организаторам нельзя зарегистрироваться, эти аккаунты вручную заводятся через учетную запись администратора.</p><figure><img src="../../../assets/content/749e81adc0a9feb00ed0d3a4b44d7523.jpg" alt="Разработка электронной системы тендеров для корпорации «Девелопмент-Юг»" loading="lazy"></figure><p><strong>Интеграция с Directum RX</strong></p><p>
 	 Для будущей интеграции с системой документооборота Directum мы предусмотрели техническую роль служебного пользователя. Через нее планировалось проводить аккредитацию и импорт существующих подрядчиков. Сейчас все процессы выполняются внутри площадки, но возможность импорта и аккредитации уже реализована — система готова к подключению при необходимости.
 </p></div>
   </article>
   <article class="chapter">
-    <div class="chapter__head"><span class="chapter__n">08</span><h2>Заключение</h2></div>
+    <div class="chapter__head"><span class="chapter__n">07</span><h2>Заключение</h2></div>
     <div class="chapter__body prose"><p>
 	 Система была разработана, протестирована и внедрена точно в срок. Теперь «Девелопмент-Юг» может управлять тендерами централизованно, приглашать подрядчиков, отслеживать предложения и управлять системой закупок через единую платформу.&nbsp;Благодаря тщательной проработке интерфейса и логики площадка удобна не только для организаторов, но и для участников — подрядчиков и партнеров корпорации.
 </p><p>
@@ -234,7 +217,7 @@
 <script src="../../../vendor/gsap.min.js"></script>
 <script src="../../../vendor/ScrollTrigger.min.js"></script>
 <script src="../../../vendor/lenis.min.js"></script>
-<script src="../../../js/main.js?v=mwzkky5w"></script>
+<script src="../../../js/main.js?v=mx76pzjk"></script>
 <script>
 if (/^(www\.)?nuts-agency\.ru$/.test(location.hostname)) {
   (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();

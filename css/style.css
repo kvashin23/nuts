@@ -503,3 +503,6 @@ html:not(.has-gl) .nut-hint { display: none; }
 /* no blink on load: first-screen texts wait for their entrance animation (main.js, introReady) */
 .intro-wait .hero__line .split, .intro-wait .hero__top, .intro-wait .hero__lead, .intro-wait .hero__ctas, .intro-wait .hero__scroll,
 .intro-wait .page-hero .split, .intro-wait .page-hero [data-in] { visibility: hidden; }
+
+/* cases list and home: direction and sphere never run into each other */
+.case__meta { flex-wrap: wrap; gap: 4px 16px; }
