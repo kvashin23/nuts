@@ -389,31 +389,43 @@
     show(0); play();
   });
 
-  /* ---------- sliders of pictures / videos in case texts (built by tools/build.js) ---------- */
+  /* ---------- strips of pictures / videos in case texts (built by tools/build.js) ----------
+     one row of equal-height slides that scrolls sideways: wheel/touch natively, drag with the mouse, arrows */
   $$('.mslider').forEach(box => {
-    const track = $('.mslider__track', box), slides = [...track.children];
-    const prev = $('.mslider__btn--prev', box), next = $('.mslider__btn--next', box), count = $('.mslider__count', box);
-    let i = 0;
-    const show = k => {
-      const was = i;
-      i = Math.min(Math.max(k, 0), slides.length - 1);
-      track.style.transform = `translateX(${-i * 100}%)`;
-      count.textContent = `${i + 1} / ${slides.length}`;
-      prev.disabled = i === 0; next.disabled = i === slides.length - 1;
-      slides.forEach((s, n) => s.setAttribute('aria-hidden', String(n !== i)));
-      // lazy pictures inside a moved track may never be seen as "in view": load this slide and its neighbours now
-      slides.slice(Math.max(0, i - 1), i + 2).forEach(s => $$('img[loading=lazy]', s).forEach(img => (img.loading = 'eager')));
-      // a video that slides away stops playing
-      if (was !== i && slides[was]) $$('iframe', slides[was]).forEach(f => { const src = f.src; f.src = 'about:blank'; f.src = src; });
+    const view = $('.mslider__viewport', box), track = $('.mslider__track', box), slides = [...track.children];
+    const prev = $('.mslider__btn--prev', box), next = $('.mslider__btn--next', box), bar = $('.mslider__bar', box);
+    // pictures in a side-scrolling row are not "in view" for lazy loading until scrolled to: load them when the strip gets near
+    new IntersectionObserver((en, obs) => { if (en[0].isIntersecting) { $$('img[loading=lazy]', box).forEach(img => (img.loading = 'eager')); obs.disconnect(); } }, { rootMargin: '400px' }).observe(box);
+    const sync = () => {
+      const max = view.scrollWidth - view.clientWidth;
+      bar.hidden = max <= 4;
+      prev.disabled = view.scrollLeft <= 2; next.disabled = view.scrollLeft >= max - 2;
     };
-    prev.addEventListener('click', () => show(i - 1));
-    next.addEventListener('click', () => show(i + 1));
+    const step = dir => {
+      // to the next / previous slide edge
+      const x = view.scrollLeft, edges = slides.map(s => s.offsetLeft - track.offsetLeft);
+      const target = dir > 0 ? edges.find(e => e > x + 4) : [...edges].reverse().find(e => e < x - 4);
+      view.scrollTo({ left: target === undefined ? (dir > 0 ? view.scrollWidth : 0) : target, behavior: 'smooth' });
+    };
+    prev.addEventListener('click', () => step(-1));
+    next.addEventListener('click', () => step(1));
+    view.addEventListener('scroll', sync, { passive: true });
+    // sideways wheel / trackpad gestures scroll the strip even with smooth page scrolling on
+    view.addEventListener('wheel', e => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) { view.scrollLeft += e.deltaX; e.preventDefault(); e.stopPropagation(); } }, { passive: false });
+    addEventListener('resize', sync);
+    $$('img', box).forEach(img => img.complete || img.addEventListener('load', sync, { once: true }));
     box.tabIndex = 0;
-    box.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') show(i - 1); if (e.key === 'ArrowRight') show(i + 1); });
-    let sx = null, sy = null;
-    box.addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
-    box.addEventListener('touchend', e => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) show(i + (dx < 0 ? 1 : -1)); sx = null; });
-    show(0);
+    box.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') step(-1); if (e.key === 'ArrowRight') step(1); });
+    // drag with the mouse; a drag must not open the picture popup
+    let down = false, moved = false, sx = 0, sl = 0;
+    view.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || e.button) return; down = true; moved = false; sx = e.clientX; sl = view.scrollLeft; });
+    addEventListener('pointermove', e => { if (!down) return; const dx = e.clientX - sx; if (Math.abs(dx) > 5) { moved = true; view.classList.add('is-drag'); } if (moved) view.scrollLeft = sl - dx; });
+    addEventListener('pointerup', () => { if (!down) return; down = false; view.classList.remove('is-drag'); });
+    view.addEventListener('click', e => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+    // a video scrolled out of the strip stops playing
+    const vio = new IntersectionObserver(en => en.forEach(x => { if (!x.isIntersecting && x.target.dataset.seen) { const src = x.target.src; x.target.src = 'about:blank'; x.target.src = src; } else if (x.isIntersecting) x.target.dataset.seen = '1'; }), { root: view, threshold: 0 });
+    $$('iframe', box).forEach(f => vio.observe(f));
+    sync();
   });
 
   /* ---------- pictures in texts open in a popup ---------- */

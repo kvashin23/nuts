@@ -543,3 +543,27 @@ main { overflow-x: clip; }
 .case__meta { flex-wrap: wrap; gap: 4px 16px; }
 .case__meta span:last-child { text-align: right; margin-left: auto; }
 @media (max-width: 700px) { .mslider:has(.embed) { --sh: min(118vw, 520px); } }
+
+/* ==========================================================
+   Client edits 07.12 (doc tab 3)
+   ========================================================== */
+/* price cards: a card is never narrower than its price ("от 300 000 ₽" stays inside the frame) */
+.prices__grid { display: flex; flex-wrap: wrap; gap: 12px; }
+.price-card { flex: 1 1 250px; min-width: max-content; max-width: min(100%, 340px); box-sizing: border-box; }
+.price-card__name, .price-card__unit { width: 0; min-width: 100%; }   /* long names wrap instead of widening the card */
+@media (max-width: 700px) { .prices__grid { display: flex; } .price-card { flex-basis: 100%; max-width: 100%; } }
+
+/* case sliders: a strip of pictures of one height, rounded, scrolled sideways (no frame, no one-at-a-time) */
+.mslider { --sh: clamp(220px, 26vw, 400px); border: 0; border-radius: 0; background: none; overflow: visible; }
+.mslider__viewport { overflow-x: auto; overflow-y: hidden; scroll-snap-type: x proximity; scrollbar-width: none; -webkit-overflow-scrolling: touch; cursor: grab; overscroll-behavior-x: contain; }
+.mslider__viewport::-webkit-scrollbar { display: none; }
+.mslider__viewport.is-drag { cursor: grabbing; scroll-snap-type: none; }
+.mslider__track { display: flex; gap: 10px; transition: none; transform: none !important; width: max-content; }
+.prose .mslider__slide { flex: 0 0 auto; padding: 0; align-items: stretch; gap: 8px; scroll-snap-align: start; }
+.prose .mslider__slide img { width: auto; height: var(--sh); max-width: 86vw; object-fit: cover; border-radius: 14px; background: var(--ink-2); cursor: zoom-in; -webkit-user-drag: none; user-select: none; }
+.prose .mslider__slide .embed { width: calc(var(--sh) * var(--ratio, 1.7778)); max-width: 86vw; height: var(--sh); aspect-ratio: auto; border-radius: 14px; }
+.prose .mslider__slide figcaption { width: 0; min-width: 100%; min-height: 0; }
+.mslider__bar { justify-content: flex-start; padding: 12px 0 0; gap: 8px; }
+.mslider__bar[hidden] { display: none; }
+.mslider__count { display: none; }
+@media (max-width: 700px) { .mslider { --sh: 46vw; } .mslider:has(.embed) { --sh: min(118vw, 520px); } .prose .mslider__slide { padding: 0; } }
