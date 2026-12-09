@@ -422,6 +422,24 @@
     addEventListener('pointermove', e => { if (!down) return; const dx = e.clientX - sx; if (Math.abs(dx) > 5) { moved = true; view.classList.add('is-drag'); } if (moved) view.scrollLeft = sl - dx; });
     addEventListener('pointerup', () => { if (!down) return; down = false; view.classList.remove('is-drag'); });
     view.addEventListener('click', e => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+    // captions: one line under the strip; with a single caption (a group caption) it stays, otherwise it follows the slide in view
+    const caps = slides.map(s => { const c = s.querySelector('figcaption'); return c ? c.textContent.trim() : ''; });
+    const filled = caps.filter(Boolean);
+    if (filled.length) {
+      const cap = document.createElement('p');
+      cap.className = 'mslider__caption';
+      view.after(cap);
+      const setCap = () => {
+        if (filled.length === 1) { cap.textContent = filled[0]; return; }
+        const x = view.scrollLeft + 8;
+        let k = slides.findIndex(s => s.offsetLeft - track.offsetLeft + s.offsetWidth / 2 >= x);
+        if (k < 0) k = slides.length - 1;
+        cap.textContent = caps[k] || '';
+        cap.hidden = !caps[k];
+      };
+      setCap();
+      view.addEventListener('scroll', setCap, { passive: true });
+    }
     // a video scrolled out of the strip stops playing
     const vio = new IntersectionObserver(en => en.forEach(x => { if (!x.isIntersecting && x.target.dataset.seen) { const src = x.target.src; x.target.src = 'about:blank'; x.target.src = src; } else if (x.isIntersecting) x.target.dataset.seen = '1'; }), { root: view, threshold: 0 });
     $$('iframe', box).forEach(f => vio.observe(f));

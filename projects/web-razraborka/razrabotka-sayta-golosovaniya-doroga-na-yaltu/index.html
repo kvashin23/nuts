@@ -18,8 +18,8 @@
   <meta name="theme-color" content="#0d0d0d">
   <script>document.documentElement.classList.add('intro-wait');setTimeout(function(){document.documentElement.classList.remove('intro-wait')},4000)</script>
   <link rel="stylesheet" href="../../../vendor/fonts/fonts.css">
-  <link rel="stylesheet" href="../../../css/style.css?v=mxdogm23">
-  <link rel="stylesheet" href="../../../css/pages.css?v=mxdogm23">
+  <link rel="stylesheet" href="../../../css/style.css?v=mxglxxid">
+  <link rel="stylesheet" href="../../../css/pages.css?v=mxglxxid">
   <link rel="icon" href="../../../favicon.ico" sizes="any">
   <link rel="icon" href="../../../assets/logo-mark.png" type="image/png">
   <link rel="apple-touch-icon" href="../../../assets/apple-touch-icon.png">
@@ -135,71 +135,68 @@
 	<li>Вконтакте, Однокласники и Яндекс для России и СНГ </li>
 	<li>Facebook и Google для зарубежных посетителей </li>
 	<li>электронная почта для зрителей из Китая, потому что всё вышеописанное там под файерволлом. </li>
-	<ul>
-		<p>
+	
+</ul><p>
 			 Изначально хотели Китай авторизовать через WeChat, однако такая интеграция не помещалась в указанные сроки.
-		</p>
-		<h2>Прототип</h2>
-		<p>
+		</p></div>
+  </article>
+  <article class="chapter">
+    <div class="chapter__head"><span class="chapter__n">08</span><h2>Прототип</h2></div>
+    <div class="chapter__body prose"><p>
 			 Разумеется, мы начали с прототипа. Во-первых, визуализация сильно ускоряет понимание и обсуждение конкретных функций и элементов. Во-вторых, проработанный до всех возможных состояний прототип сильно экономит время на разработку дизайна, прототип исправлять быстрее в разы.
-		</p>
-		<h2>Дизайн</h2>
-		<p>
+		</p></div>
+  </article>
+  <article class="chapter">
+    <div class="chapter__head"><span class="chapter__n">09</span><h2>Дизайн</h2></div>
+    <div class="chapter__body prose"><p>
 			 Фирменный стиль и некоторые элементы мы взяли с текущего сайта компании. Для максимального ускорения разработки мы отрисовали абсолютно всё, и сразу заполнили макет актуальными логотипами и текстом на русском и английском языках.
-		</p>
-		<figure><img src="../../../assets/content/cdb63fba622ff7f20571ef91d66cd683.jpg" alt="Разработка сайта голосования «Дорога на Ялту»" loading="lazy"></figure>
-		<figure><img src="../../../assets/content/9893ca87c3b74a9270da79023f5e410e.jpg" alt="Разработка сайта голосования «Дорога на Ялту»" loading="lazy"></figure>
-		<figure><img src="../../../assets/content/a4906f5524d0baf3212ac82ada3c37ba.jpg" alt="Разработка сайта голосования «Дорога на Ялту»" loading="lazy"></figure>
-		<h2>Разработка</h2>
-		<p>
+		</p><div class="mslider" role="region" aria-roledescription="carousel" aria-label="Галерея"><div class="mslider__viewport"><div class="mslider__track"><figure class="mslider__slide"><img src="../../../assets/content/cdb63fba622ff7f20571ef91d66cd683.jpg" alt="Разработка сайта голосования «Дорога на Ялту»" loading="lazy"></figure><figure class="mslider__slide"><img src="../../../assets/content/9893ca87c3b74a9270da79023f5e410e.jpg" alt="Разработка сайта голосования «Дорога на Ялту»" loading="lazy"></figure><figure class="mslider__slide"><img src="../../../assets/content/a4906f5524d0baf3212ac82ada3c37ba.jpg" alt="Разработка сайта голосования «Дорога на Ялту»" loading="lazy"></figure></div></div><div class="mslider__bar"><button type="button" class="mslider__btn mslider__btn--prev" aria-label="Предыдущий слайд">←</button><span class="mslider__count">1 / 3</span><button type="button" class="mslider__btn mslider__btn--next" aria-label="Следующий слайд">→</button></div></div></div>
+  </article>
+  <article class="chapter">
+    <div class="chapter__head"><span class="chapter__n">10</span><h2>Разработка</h2></div>
+    <div class="chapter__body prose"><p>
 			 После согласования дизайна мы параллельно запустили вёрстку страницы голосования и разработку серверной логики сайта.
-		</p>
-		<p>
+		</p><p>
 			 Для клиентской части использовали <a href="../../../company/partners/vue-js/">VueJS</a> : он отлично подходит для замены контента и ссылок при смене языка без перезагрузки страниц, быстро работает при высокой посещаемости сайта.
-		</p>
-		<p>
+		</p><p>
 			 Серверную часть сделали на <a href="../../../company/partners/node-js/">NodeJS</a>. Он идеально подходит как для проектов с интенсивным обменом информацией с пользователями и сторонними источниками данных (калькуляторы, рейтинги, онлайн-чаты, голосования и т.п.), так и для сайтов с высокой посещаемостью благодаря асинхронности выполнения кода.
-		</p>
-		<h2>Защита от «накрутки»</h2>
-		<p>
+		</p></div>
+  </article>
+  <article class="chapter">
+    <div class="chapter__head"><span class="chapter__n">11</span><h2>Защита от «накрутки»</h2></div>
+    <div class="chapter__body prose"><p>
 			 Чтобы минимизировать влияние недобросовестных голосующих, внедрили следующие вещи:
-		</p>
-		<ol>
+		</p><ol>
 			<li>Факт голосования записываем, скрываем кнопку «Голосовать» после первого голосования, выводим результаты.</li>
 			<li>Проверяем аккаунт при авторизации, выводим ошибку при попытке повторного голосования под тем же аккаунтом или адресом email. Адрес электронной почты проверяется на валидность. </li>
 			<li>Проверяем IP пользователя, при попытке проголосовать с одного IP более 4-х раз выводим ошибку. Почему не после первого? Чтобы семьи могли проголосовать, если они дома и подключены к одной сети. </li>
-		</ol>
-		<p>
+		</ol><p>
 			 Последним рубежом защиты выступает визуальный осмотр таблицы голосов с возможностью деактивировать подозрительные в административной части. Там же и итоговое распределение голосов.
-		</p>
-		<h2>Что ещё сделали </h2>
-		<p>
+		</p></div>
+  </article>
+  <article class="chapter">
+    <div class="chapter__head"><span class="chapter__n">12</span><h2>Что ещё сделали</h2></div>
+    <div class="chapter__body prose"><p>
 			 Провели нагрузочное тестирование. Сайт голосования выдерживает до миллиона посетителей в сутки.
-		</p>
-		<p>
+		</p><p>
 			 Настроили защиту от DDOS-атак через Cloudfare, на всякий случай.
-		</p>
-		<p>
+		</p><p>
 			 Настроили автоматическое развёртывание полной копии сайта при его отключении для максимальной отказоустойчивости.
-		</p>
-		<p>
+		</p><p>
 			 Организовали прямой эфир полуфинала фестиваля «Дорога на Ялту» на YouTube на двух языках синхронно с трансляцией на телеканале «Культура».
-		</p>
-		<p>
+		</p><p>
 			 Внесли вагон и маленькую тележку оперативных изменений, продолжаем поддерживать проект.
-		</p>
-		<p>
+		</p><p>
 			 Были на связи всю ночь с 8 на 9 мая для максимально оперативной реакции.
-		</p>
-		<h2>Результат</h2>
-		<p>
+		</p></div>
+  </article>
+  <article class="chapter">
+    <div class="chapter__head"><span class="chapter__n">13</span><h2>Результат</h2></div>
+    <div class="chapter__body prose"><p>
 			 Адаптивный сайт на двух языках, способный выдержать миллион посетителей в сутки. Голосование и запуск трансляции «без сучка и задоринки». Довольный клиент и новый опыт для следующих путешествий. Всё это за 10 дней.
-		</p>
-		<p>
+		</p><p>
 			 Вместо тысячи слов - ссылка <a href="https://golos-doroganayaltu.ru/ru" target="_blank" rel="noopener">golos-doroganayaltu.ru</a>. Заходите и голосуйте!
-		</p>
-	</ul>
-</ul></div>
+		</p></div>
   </article>
 </section>
 
@@ -248,7 +245,7 @@
 <script src="../../../vendor/gsap.min.js"></script>
 <script src="../../../vendor/ScrollTrigger.min.js"></script>
 <script src="../../../vendor/lenis.min.js"></script>
-<script src="../../../js/main.js?v=mxdogm23"></script>
+<script src="../../../js/main.js?v=mxglxxid"></script>
 <script>
 if (/^(www\.)?nuts-agency\.ru$/.test(location.hostname)) {
   (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();

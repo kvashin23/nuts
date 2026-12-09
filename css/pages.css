@@ -567,3 +567,15 @@ main { overflow-x: clip; }
 .mslider__bar[hidden] { display: none; }
 .mslider__count { display: none; }
 @media (max-width: 700px) { .mslider { --sh: 46vw; } .mslider:has(.embed) { --sh: min(118vw, 520px); } .prose .mslider__slide { padding: 0; } }
+
+/* ==========================================================
+   Client edits 09.12 (doc tab 4)
+   ========================================================== */
+/* long case titles the client asked to halve */
+.page-title.page-title--half { font-size: clamp(18px, 2.5vw, 40px); line-height: 1.05; }
+@media (max-width: 700px) { .page-title.page-title--half { font-size: clamp(20px, 5.4vw, 24px); } }
+/* strip captions: one even line under the whole strip (follows the slide in view), not a narrow column under each picture */
+.prose .mslider__slide figcaption { display: none; }
+.prose .mslider__caption { display: flex; gap: 10px; align-items: baseline; margin: 10px 0 0; font-size: 14px; line-height: 1.45; color: var(--muted); font-style: italic; min-height: 1.45em; }
+.prose .mslider__caption::before { content: ""; flex: 0 0 18px; height: 1px; background: var(--orange); transform: translateY(-4px); }
+.prose .mslider__caption[hidden] { display: none; }

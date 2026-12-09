@@ -241,6 +241,8 @@ const cleanTask = t => (t || '').replace(/\s*(Сфера|Сайт|Дата)\s.*$
 /* ---------- case texts: layout fixes on top of the 1:1 import (client edits 03.12) ---------- */
 // cases whose subheadings become chapters ("вынести заголовки в H2")
 const PROMOTE_H3 = new Set(['razrabotka-sayta-dlya-the-coffee-soldiers', 'razrabotka-sayta-golosovaniya-doroga-na-yaltu', 'sayt-dlya-event-agenstva-big-show-company']);
+// cases whose long title is shown at half size (client edits 09.12)
+const HALF_TITLE = new Set(['kak-za-1-god-my-snizili-stoimost-konversii-na-59-dlya-kliniki-flebologii-i-uvelichili-kolichestvo-za', 'razrabotka-crm-sistemy-dlya-franshizy-supermen', 'razrabotka-ploshchadki-po-zakupkam-dlya-sk-semya', 'razrabotka-firmennogo-stilya-i-lendinga-dlya-ozeleni']);
 // point fixes by case: [selector-free text match → action]
 const CASE_DOM = {
   'prodvizhenie-sayta-shelby-limited': root => { const f = root.querySelector('figure'); if (f) f.remove(); },               // the logo picture
@@ -323,6 +325,35 @@ function enhanceCase(html, slug) {
   // headings: an empty section heading (h3 right before another heading) is a chapter; some cases want all h3 as chapters
   [...root.querySelectorAll('h3')].forEach(h => { const n = h.nextElementSibling; if (PROMOTE_H3.has(slug) || (n && /^H[23]$/.test(n.tagName))) promoteNode(h, 'H2'); });
   if (CASE_DOM[slug]) CASE_DOM[slug](root);
+  // lists the old CMS never closed swallow the rest of the text (paragraphs, headings, pictures): the list ends at its last item
+  for (let guard = 0, again = true; again && guard < 50; guard++) {
+    again = false;
+    [...root.children].filter(l => /^(UL|OL)$/.test(l.tagName)).forEach(l => {
+      const stray = [...l.children].findIndex(c => c.tagName !== 'LI');
+      if (stray < 0) return;
+      const rest = [...l.children].slice(stray);
+      l.after(...rest);
+      if (!l.children.length) l.remove();
+      again = true;
+    });
+  }
+  // pictures standing as list items ("04" + a screenshot): out of the list, into a row of their own; the list goes on after them
+  [...root.children].filter(l => /^(UL|OL)$/.test(l.tagName) && l.querySelector(':scope > li img, :scope > li iframe')).forEach(l => {
+    const parts = []; let list = null, n = 0;
+    const newList = () => { list = document.createElement(l.tagName); if (l.tagName === 'OL' && n) list.style.counterReset = `li ${n}`; };
+    newList();
+    [...l.children].forEach(li => {
+      const media = [...li.querySelectorAll('figure, .embed, img, iframe')].filter((el, i, all) => !all.some(o => o !== el && o.contains(el)));
+      if (!media.length) { list.appendChild(li); n++; return; }
+      media.forEach(m => m.remove());
+      if (txt(li)) { list.appendChild(li); n++; }
+      if (list.children.length) parts.push(list);
+      media.forEach(m => { if (m.tagName === 'FIGURE' || m.classList.contains('embed')) parts.push(m); else { const f = document.createElement('figure'); f.appendChild(m); parts.push(f); } });
+      newList();
+    });
+    if (list.children.length) parts.push(list);
+    l.replaceWith(...parts);
+  });
   // pictures and videos in a row (not divided by text) → one slider; a short line between them is the next slide's caption
   // (decided on copies: a lone picture or video table is left exactly as it was)
   const caption = (fig, text) => { if (!fig.querySelector('figcaption')) { const c = document.createElement('figcaption'); c.textContent = text; fig.appendChild(c); } };
@@ -519,14 +550,14 @@ ${METRIKA}
 /* ---------- shared blocks ---------- */
 // h1: the descriptive heading search engines knew on the old site; when the design shows a playful
 // display title instead, the h1 sits above it as a small kicker and the display title becomes a <p>
-const hero = ({ crumbs, tags = '', title, titleHtml, lead = '', after = '', sm, h1 }) => `
+const hero = ({ crumbs, tags = '', title, titleHtml, lead = '', after = '', sm, h1, half }) => `
 <section class="page-hero">
   <div class="page-hero__glow" aria-hidden="true"></div>
   <div class="page-hero__rings" aria-hidden="true"><i></i><i></i></div>
   <nav class="crumbs" data-in><a href="index.html">Главная</a>${crumbs.map(([h, t]) => h ? `<span><a href="${h}">${esc(t)}</a></span>` : `<span>${esc(t)}</span>`).join('')}</nav>
   ${tags ? `<div class="tags" data-in style="position:relative;margin-bottom:28px">${tags}</div>` : ''}
   ${h1 && h1 !== title ? `<h1 class="page-h1" data-in>${esc(h1)}</h1>
-  <p class="page-title${sm ? ' page-title--sm' : ''}"><span class="line"><span class="split">${titleHtml || shy(title)}</span></span></p>` : `<h1 class="page-title${sm ? ' page-title--sm' : ''}"><span class="line"><span class="split">${titleHtml || shy(title)}</span></span></h1>`}
+  <p class="page-title${sm ? ' page-title--sm' : ''}"><span class="line"><span class="split">${titleHtml || shy(title)}</span></span></p>` : `<h1 class="page-title${sm ? ' page-title--sm' : ''}${half ? ' page-title--half' : ''}"><span class="line"><span class="split">${titleHtml || shy(title)}</span></span></h1>`}
   ${lead ? `<p class="page-lead" data-in>${esc(lead)}</p>` : ''}
   ${after}
 </section>`;
@@ -687,7 +718,7 @@ async function buildCases() {
       const sameCat = cases.filter(x => x.cat === c.cat && x !== c);
       const similar = [...c.similar.map(u => cases.find(x => x.url === u)).filter(Boolean), ...sameCat].filter((x, k, arr) => arr.indexOf(x) === k).slice(0, 3);
       const nextC = cases.slice(i + 1).find(x => x.cat === c.cat) || sameCat[0];
-      main = hero({ crumbs: [['cases/index.html', 'Кейсы'], [`projects/${c.cat}/`, CASE_CATS[c.cat]]], tags: `<span class="is-hot">${CASE_CATS[c.cat]}</span>${c.props['Сфера'] ? `<span>${esc(c.props['Сфера'])}</span>` : ''}`, title: c.title, lead: task, sm: longTitle(c.title) }) + `
+      main = hero({ crumbs: [['cases/index.html', 'Кейсы'], [`projects/${c.cat}/`, CASE_CATS[c.cat]]], tags: `<span class="is-hot">${CASE_CATS[c.cat]}</span>${c.props['Сфера'] ? `<span>${esc(c.props['Сфера'])}</span>` : ''}`, title: c.title, lead: task, sm: longTitle(c.title), half: HALF_TITLE.has(c.slug) }) + `
 <div class="facts" data-in>
   ${facts.slice(0, 4).map(([k, v]) => `<div class="fact"><b>${esc(k)}</b>${k === 'Сайт' && /^https?:/.test(v) ? `<a href="${esc(v)}" target="_blank" rel="noopener nofollow" data-cursor="hover">${esc(v.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''))} ↗</a>` : `<span>${esc(v)}</span>`}</div>`).join('\n  ')}
 </div>
