@@ -566,12 +566,15 @@ main { overflow-x: clip; }
 .mslider__bar { justify-content: flex-start; padding: 12px 0 0; gap: 8px; }
 .mslider__bar[hidden] { display: none; }
 .mslider__count { display: none; }
+/* phones: one fixed height made tall screenshots 88px wide and wide mockups a thin line.
+   Each picture keeps its proportions and is as big as fits a box of 82vw × --sh (the next one peeks out);
+   videos take their own ratio too (a 16:9 one was a tall black box) */
 @media (max-width: 700px) {
-  .mslider { --sh: 46vw; }
-  .mslider:has(.embed) { --sh: min(118vw, 520px); }
+  .mslider, .mslider:has(.embed) { --sh: min(112vw, 64vh, 520px); }
   .prose .mslider__slide { padding: 0; }
   .mslider__track { align-items: center; }
-  .prose .mslider__slide img { height: auto; max-height: var(--sh); object-fit: contain; }
+  .prose .mslider__slide img { width: auto; height: auto; max-width: 82vw; max-height: var(--sh); object-fit: contain; }
+  .prose .mslider__slide .embed { width: min(82vw, calc(var(--sh) * var(--ratio, 1.7778))); max-width: none; height: auto; aspect-ratio: var(--ratio, 16 / 9); }
 }
 
 /* ==========================================================
