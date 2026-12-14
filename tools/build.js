@@ -48,7 +48,15 @@ let D, FILES, PRICES, SEO, pages = {};
 // Templates speak in short "flat" names (cases/<slug>.html, services/<key>.html, blog/<slug>.html, about.html…);
 // route() turns them into the old site's addresses, which are what the pages are written to and linked by.
 const lowerCat = c => (c === 'Project-management' ? 'project-management' : c); // the old site 301s this one to lower case
-const caseUrl = c => `projects/${c.cat}/${c.slug}/`;
+// a case section can live in a folder other than its key: AdGuard on iPhone blocks every page under /projects/reklama/,
+// so the advertising cases moved to /projects/marketing/; the old addresses are redirect stubs (production: 301 in nginx, see README)
+const CAT_DIR = { reklama: 'marketing' };
+const catDir = cat => CAT_DIR[cat] || cat;
+const OLD_DIR = Object.fromEntries(Object.entries(CAT_DIR).map(([k, v]) => [v, k]));
+// the address a page had on the old site: data/seo.json keeps its title, description and H1 under it
+const oldOut = out => out.replace(/^projects\/([^/]+)\//, (all, d) => (OLD_DIR[d] ? `projects/${OLD_DIR[d]}/` : all));
+const seoOf = out => SEO.pages['/' + oldOut(out)];
+const caseUrl = c => `projects/${catDir(c.cat)}/${c.slug}/`;
 const postUrl = a => `articles/${lowerCat(a.cat)}/${a.slug}/`;
 const svcUrl = key => { const s = D.services.find(x => (x.slug || x.section) === key); return s ? `services/${s.section}/${s.slug ? s.slug + '/' : ''}` : null; };
 const SVC_URL = key => svcUrl(key) || 'services/';
@@ -71,6 +79,7 @@ function mapOldUrl(href) {
   const seg = path.split('/').filter(Boolean);
   if (seg[0] === 'upload') return `assets/files/${seg[seg.length - 1]}`;
   if (seg.length && seg[0] === 'articles' && seg[1]) seg[1] = lowerCat(seg[1]);
+  if (seg[0] === 'projects' && seg[1]) seg[1] = catDir(seg[1]);
   return (seg.length ? seg.join('/') + (/\.[a-z]{2,4}$/i.test(path) ? '' : '/') : '') + (m[2] || '');
 }
 // make every relative/old-site URL in a chunk of HTML correct for a page living at `depth`
@@ -438,7 +447,7 @@ const QUEUE = [];
 const NAMES = {}; // out path -> short name for breadcrumbs
 function page(opts) {
   const out = opts.base ? opts.path : (route(opts.path) ?? opts.path);
-  const meta = SEO.pages['/' + out];
+  const meta = seoOf(out);
   NAMES[out] = opts.name || (meta && meta.h1[0]) || opts.title;
   QUEUE.push({ ...opts, out });
 }
@@ -457,7 +466,7 @@ function renderPage({ out, title, desc, active, main, before = '', image, base, 
   const file = fileOf(out);
   const depth = base ? 0 : file.split('/').length - 1;
   const p = depth ? '../'.repeat(depth) : '';
-  const meta = SEO.pages['/' + out];
+  const meta = seoOf(out);
   // the old site's title and description win: search engines already know the pages by them
   if (meta && meta.title) title = meta.title;
   if (meta && meta.description) desc = meta.description;
@@ -658,7 +667,7 @@ async function custom(path) {
 }
 
 /* ---------- pages ---------- */
-const seoH1 = out => { const m = SEO.pages['/' + out]; return m && m.h1[0] ? m.h1[0] : ''; };
+const seoH1 = out => { const m = seoOf(out); return m && m.h1[0] ? m.h1[0] : ''; };
 // "26.06.2025" / "26 Июня 2025" -> "2025-06-26"
 const MONTHS = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
 const isoDate = s => {
@@ -679,9 +688,9 @@ function fixAlts(html, fallback) {
   });
   return d.innerHTML;
 }
-const filterLinks = (base, cats, labels, current, counts) => `<nav class="filters" data-in style="position:relative;margin-top:36px" aria-label="Разделы">
+const filterLinks = (base, cats, labels, current, counts, dir = k => k) => `<nav class="filters" data-in style="position:relative;margin-top:36px" aria-label="Разделы">
     <a class="filter${current ? '' : ' is-active'}" href="${base}">Все${counts ? ' · ' + counts.all : ''}</a>
-    ${cats.map(k => `<a class="filter${k === current ? ' is-active' : ''}" href="${base}${k}/">${labels[k] || k}${counts ? ' · ' + counts[k] : ''}</a>`).join('\n    ')}
+    ${cats.map(k => `<a class="filter${k === current ? ' is-active' : ''}" href="${base}${dir(k)}/">${labels[k] || k}${counts ? ' · ' + counts[k] : ''}</a>`).join('\n    ')}
   </nav>`;
 
 async function buildCases() {
@@ -690,12 +699,12 @@ async function buildCases() {
   const counts = { all: cases.length, ...Object.fromEntries(cats.map(k => [k, cases.filter(c => c.cat === k).length])) };
   const listPage = cat => {
     const list = cat ? cases.filter(c => c.cat === cat) : cases;
-    const out = cat ? `projects/${cat}/` : 'projects/';
+    const out = cat ? `projects/${catDir(cat)}/` : 'projects/';
     page({
       path: out, name: cat ? CASE_CATS[cat] : 'Кейсы', title: `Кейсы${cat ? ' — ' + CASE_CATS[cat] : ''} — NUTS`, desc: `${list.length} проектов NUTS: разработка, реклама, SEO и SMM для бизнеса.`, active: 'cases',
       main: hero({ crumbs: cat ? [['cases/index.html', 'Кейсы'], [null, CASE_CATS[cat]]] : [[null, 'Кейсы']], h1: seoH1(out) || (cat ? CASE_CATS[cat] : 'Кейсы'), title: 'Расколотые орешки',
         lead: cat ? `${list.length} проектов в разделе «${CASE_CATS[cat]}».` : `${cases.length} проектов за 9 лет: сайты и приложения, реклама, SEO и соцсети для девелоперов, клиник, ритейла и производств.`,
-        after: filterLinks('projects/', cats, CASE_CATS, cat, counts) }) + `
+        after: filterLinks('projects/', cats, CASE_CATS, cat, counts, catDir) }) + `
 <section class="section" style="padding-top:0">
   <div class="cases__grid">${list.map(c => caseCard(c)).join('')}
   </div>
@@ -718,7 +727,7 @@ async function buildCases() {
       const sameCat = cases.filter(x => x.cat === c.cat && x !== c);
       const similar = [...c.similar.map(u => cases.find(x => x.url === u)).filter(Boolean), ...sameCat].filter((x, k, arr) => arr.indexOf(x) === k).slice(0, 3);
       const nextC = cases.slice(i + 1).find(x => x.cat === c.cat) || sameCat[0];
-      main = hero({ crumbs: [['cases/index.html', 'Кейсы'], [`projects/${c.cat}/`, CASE_CATS[c.cat]]], tags: `<span class="is-hot">${CASE_CATS[c.cat]}</span>${c.props['Сфера'] ? `<span>${esc(c.props['Сфера'])}</span>` : ''}`, title: c.title, lead: task, sm: longTitle(c.title), half: HALF_TITLE.has(c.slug) }) + `
+      main = hero({ crumbs: [['cases/index.html', 'Кейсы'], [`projects/${catDir(c.cat)}/`, CASE_CATS[c.cat]]], tags: `<span class="is-hot">${CASE_CATS[c.cat]}</span>${c.props['Сфера'] ? `<span>${esc(c.props['Сфера'])}</span>` : ''}`, title: c.title, lead: task, sm: longTitle(c.title), half: HALF_TITLE.has(c.slug) }) + `
 <div class="facts" data-in>
   ${facts.slice(0, 4).map(([k, v]) => `<div class="fact"><b>${esc(k)}</b>${k === 'Сайт' && /^https?:/.test(v) ? `<a href="${esc(v)}" target="_blank" rel="noopener nofollow" data-cursor="hover">${esc(v.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''))} ↗</a>` : `<span>${esc(v)}</span>`}</div>`).join('\n  ')}
 </div>
@@ -739,6 +748,11 @@ ${ctaBand('Хотите так же? Расколем и&nbsp;ваш ореше�
   for (const slug of ['video-o-kompanii-tochka-molochka', 'kak-menshe-chem-za-god-nabrat-14-mln-prosmotrov-v-tiktok-']) {
     const c = cases.find(x => x.slug === slug);
     if (c && c.cat !== 'smm') page({ path: `projects/smm/${slug}/`, name: c.title, title: c.title, desc: '', main: '', redirect: caseUrl(c) });
+  }
+  // sections moved to another folder (CAT_DIR): their old addresses lead to the new ones
+  for (const [cat, dir] of Object.entries(CAT_DIR)) {
+    page({ path: `projects/${cat}/`, name: CASE_CATS[cat], title: CASE_CATS[cat], desc: '', main: '', redirect: `projects/${dir}/` });
+    for (const c of cases.filter(x => x.cat === cat)) page({ path: `projects/${cat}/${c.slug}/`, name: c.title, title: c.title, desc: '', main: '', redirect: caseUrl(c) });
   }
 }
 
@@ -795,7 +809,7 @@ ${subs.length ? `<section class="section section--light" style="margin-top:clamp
 </section>` : ''}
 ${list.length ? chapterHtml(list) : ''}
 ${rel.length ? `<section class="section" id="svc-cases"${list.length ? ' style="padding-top:0"' : ''}>
-  <div class="section__head section__head--row"><div><span class="eyebrow">Кейсы</span><h2 class="h2">Уже <span class="orange">раскололи</span></h2></div><a href="projects/${sec.cases}/" class="link-arrow" data-cursor="hover">Все кейсы →</a></div>
+  <div class="section__head section__head--row"><div><span class="eyebrow">Кейсы</span><h2 class="h2">Уже <span class="orange">раскололи</span></h2></div><a href="projects/${catDir(sec.cases)}/" class="link-arrow" data-cursor="hover">Все кейсы →</a></div>
   <div class="cases__grid">${rel.slice(0, 3).map(c => caseCard(c)).join('')}</div>
 </section>` : ''}
 ${siblings.length ? `<section class="section" style="padding-top:0">

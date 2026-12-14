@@ -54,7 +54,7 @@ powershell -ExecutionPolicy Bypass -File tools/save-server.ps1 -Root .
 
 ## SEO
 
-- Адреса, title, description и H1 — как на старом сайте (`data/seo.json`). Canonical и Open Graph всегда указывают на https://nuts-agency.ru.
+- Адреса, title, description и H1 — как на старом сайте (`data/seo.json`). Исключение — кейсы раздела «Реклама»: `/projects/reklama/…` → `/projects/marketing/…` (14.12.2026: AdGuard на iPhone блокирует любые страницы в папке `/projects/reklama/`, посетители видели ошибку). Папку задаёт `CAT_DIR` в `tools/build.js`, SEO-данные берутся по старому адресу, по старым адресам лежат HTML-заглушки с canonical. Canonical и Open Graph всегда указывают на https://nuts-agency.ru.
 - Микроразметка JSON-LD: Organization, ProfessionalService (адрес, часы, координаты), WebSite — на главной; BreadcrumbList — на всех внутренних; Service с ценами (Offer) — на услугах; Article — на кейсах; BlogPosting — на статьях; CollectionPage/ItemList — на списках.
 - Яндекс.Метрика 48404891 (счётчик старого сайта) включается только на nuts-agency.ru и www.
 - **Тестовая выкладка закрыта от индексации**: `INDEX = false` в `tools/build.js` → `robots.txt` с `Disallow: /` и `<meta name="robots" content="noindex, nofollow">` на каждой странице.
@@ -66,7 +66,8 @@ powershell -ExecutionPolicy Bypass -File tools/save-server.ps1 -Root .
    - `www.nuts-agency.ru` → `nuts-agency.ru`, `http` → `https`;
    - `/articles/Project-management/…` → `/articles/project-management/…` (так делал старый сайт; на Windows эти папки совпадают, поэтому в репозитории только нижний регистр);
    - `/company/index.php` → `/company/`;
-   - `/projects/smm/video-o-kompanii-tochka-molochka/` и `/projects/smm/kak-menshe-chem-za-god-nabrat-14-mln-prosmotrov-v-tiktok-/` → те же кейсы в `/projects/reklama/` (сейчас это HTML-заглушки с canonical), `/articles/elektronnaya-kommertsiya/` (пустая рубрика) → `/articles/`;
+   - `/projects/reklama/(.*)` → `/projects/marketing/$1` (раздел переименован, см. выше; `rewrite ^/projects/reklama/(.*)$ /projects/marketing/$1 permanent;`);
+   - `/projects/smm/video-o-kompanii-tochka-molochka/` и `/projects/smm/kak-menshe-chem-za-god-nabrat-14-mln-prosmotrov-v-tiktok-/` → те же кейсы в `/projects/marketing/` (сейчас это HTML-заглушки с canonical), `/articles/elektronnaya-kommertsiya/` (пустая рубрика) → `/articles/`;
    - старые файлы `/upload/…` → `/assets/files/<имя>` или `/assets/content/<имя>` (имя файла то же).
    - Для отсутствующих адресов отдавать `404.html` с кодом 404.
 3. В Яндекс.Вебмастере и Google Search Console — проверить, что robots.txt открыт, отправить `https://nuts-agency.ru/sitemap.xml`.
