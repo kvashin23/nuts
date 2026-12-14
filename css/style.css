@@ -506,3 +506,13 @@ html:not(.has-gl) .nut-hint { display: none; }
 
 /* cases list and home: direction and sphere never run into each other */
 .case__meta { flex-wrap: wrap; gap: 4px 16px; }
+
+/* audit 14.12: small orange labels on the light "paper" sections were 2.6:1 — a deeper shade of the brand orange there (4.8:1) */
+.section--light .eyebrow { color: #b83a00; }
+/* audit 14.12 (Web Interface Guidelines): dark form controls and scrollbars; a skip link for keyboard users;
+   the "sent" panel is hidden from screen readers until the form is sent (it was only clipped) */
+html { color-scheme: dark; }
+.skip { position: fixed; left: 16px; top: 12px; z-index: 300; padding: 12px 20px; border-radius: 99px; background: var(--orange); color: #000; font-weight: 700; transform: translateY(-200%); transition: transform .2s; }
+.skip:focus { transform: none; }
+.brief__done { visibility: hidden; transition: clip-path .9s var(--ease), visibility 0s .9s; }
+.brief.is-sent .brief__done { visibility: visible; transition: clip-path .9s var(--ease); }

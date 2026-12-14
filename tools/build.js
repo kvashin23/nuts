@@ -135,6 +135,13 @@ function normalize(html, isCase) {
   out.querySelectorAll('a[href^="http"]').forEach(a => { if (!/nuts-agency\.ru/.test(a.href)) { a.target = '_blank'; a.rel = 'noopener'; } });
   // links to pages that answer 404 on the old site too stay as plain text
   out.querySelectorAll('a[href]').forEach(a => { if (/nuts-agency\.ru\/(services\/smm\/(mytarget-reklama|reklama-facebook-instagram)|company\/licenses)\//.test(a.getAttribute('href'))) a.replaceWith(...a.childNodes); });
+  // audit 14.12: empty links left over from the old editor (nothing to click, screen readers read the bare address) go;
+  // a space copied into the end of an address ("…рф%20") breaks it
+  out.querySelectorAll('a[href]').forEach(a => {
+    if (!a.textContent.trim() && !a.querySelector('img, video, iframe, svg')) { a.remove(); return; }
+    const h = a.getAttribute('href');
+    if (/(%20|\s)+$/.test(h)) a.setAttribute('href', h.replace(/(%20|\s)+$/, ''));
+  });
   return out.innerHTML;
 }
 // client edits 28.10: service texts lose their images and the old "cases / articles" link blocks;
@@ -393,6 +400,13 @@ function enhanceCase(html, slug) {
     else flush();
   });
   flush();
+  // audit 14.12: pictures moved out of their links leave empty links (and paragraphs holding only them) behind
+  root.querySelectorAll('a').forEach(a => {
+    if (a.textContent.trim() || a.querySelector('img, video, iframe, svg')) return;
+    const p = a.parentElement;
+    a.remove();
+    if (p && p.tagName === 'P' && !p.textContent.trim() && !p.children.length) p.remove();
+  });
   return root.innerHTML;
 }
 
@@ -483,6 +497,7 @@ function renderPage({ out, title, desc, active, main, before = '', image, base, 
   if (out) graph.push({ '@type': 'BreadcrumbList', itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: SITE + c.out })) });
   const nav = NAV.map(([href, label, key]) => `<a href="${href}"${key === active ? ' class="is-active"' : ''} data-cursor="hover">${label}</a>`).join('\n    ');
   const chrome = `
+<a class="skip" href="#main">Перейти к содержимому</a>
 <header class="header" id="header">
   <a href="index.html" class="logo" aria-label="NUTS — на главную">
     <img src="assets/logo-mark.png" class="logo__mark" alt="" width="161" height="188"><img src="assets/logo-word.png" class="logo__word" alt="NUTS digital agency" width="325" height="188">
@@ -501,7 +516,7 @@ function renderPage({ out, title, desc, active, main, before = '', image, base, 
   <div class="menu__foot"><a href="tel:88002224604">8 800 222-46-04</a><a href="mailto:info@nuts-agency.ru">info@nuts-agency.ru</a></div>
 </div>
 ${before}
-<main>
+<main id="main">
 ${main}
 </main>
 
@@ -654,7 +669,7 @@ const BRIEF = `
       <input type="text" name="_honey" class="brief__hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <p class="brief__note">Нажимая кнопку, вы соглашаетесь с политикой обработки персональных данных.</p>
       <p class="brief__error" role="alert" hidden>Не получилось отправить. Напишите нам на <a href="mailto:info@nuts-agency.ru">info@nuts-agency.ru</a> или позвоните 8 800 222-46-04.</p>
-      <div class="brief__done"><img src="assets/logo-mark.png" alt=""><h3>Орех принят!</h3><p>Скоро свяжемся.</p></div>
+      <div class="brief__done" role="status"><img src="assets/logo-mark.png" alt=""><h3>Орех принят!</h3><p>Скоро свяжемся.</p></div>
     </form>
   </div>
 </section>`;
@@ -686,6 +701,14 @@ function fixAlts(html, fallback) {
     const cap = img.closest('figure')?.querySelector('figcaption')?.textContent.trim();
     img.setAttribute('alt', cap || fallback);
   });
+  // audit 14.12: last pass for every page body — links left empty by earlier steps (a picture moved out,
+  // a link nested in a link split by the parser) are dropped, with a paragraph that held only them
+  d.querySelectorAll('a').forEach(a => {
+    if (a.textContent.trim() || a.querySelector('img, video, iframe, svg') || a.getAttribute('aria-label')) return;
+    const p = a.parentElement;
+    a.remove();
+    if (p && p.tagName === 'P' && !p.textContent.trim() && !p.children.length) p.remove();
+  });
   return d.innerHTML;
 }
 const filterLinks = (base, cats, labels, current, counts, dir = k => k) => `<nav class="filters" data-in style="position:relative;margin-top:36px" aria-label="Разделы">
@@ -706,6 +729,7 @@ async function buildCases() {
         lead: cat ? `${list.length} проектов в разделе «${CASE_CATS[cat]}».` : `${cases.length} проектов за 9 лет: сайты и приложения, реклама, SEO и соцсети для девелоперов, клиник, ритейла и производств.`,
         after: filterLinks('projects/', cats, CASE_CATS, cat, counts, catDir) }) + `
 <section class="section" style="padding-top:0">
+  <h2 class="sr-only">${cat ? `Кейсы: ${esc(CASE_CATS[cat])}` : 'Все кейсы'}</h2>
   <div class="cases__grid">${list.map(c => caseCard(c)).join('')}
   </div>
 </section>` + ctaBand(),

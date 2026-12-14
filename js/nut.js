@@ -280,9 +280,21 @@ function resize() {
   layout.y = wide ? .1 : .55;
   layout.s = wide ? 1 : .78;
   layout.narrow = !wide;
+  measureHintBand();
   wake();
 }
 addEventListener('resize', resize);
+// audit 14.12: on phones the spot under the nut falls on the lead text — the hint stays in the gap
+// between the big title and the lead (measured here, not every frame)
+const hintBand = { top: -Infinity, bottom: Infinity };
+function measureHintBand() {
+  const title = hero.querySelector('.hero__title'), lead = hero.querySelector('.hero__lead');
+  if (!layout.narrow || !title || !lead) { hintBand.top = -Infinity; hintBand.bottom = Infinity; return; }
+  const hr = hero.getBoundingClientRect();
+  hintBand.top = title.getBoundingClientRect().bottom - hr.top + 10;
+  hintBand.bottom = lead.getBoundingClientRect().top - hr.top - 10;
+}
+if (document.fonts) document.fonts.ready.then(measureHintBand);
 
 // ---------- interaction ----------
 let lastInput = performance.now();
@@ -393,7 +405,9 @@ function tick(now) {
   dust.rotation.y = mouse.x * .2;
   // keep the hint badge just under the nut on screen; it fades out once the hero scrolls away
   hintPos.set(nut.position.x, nut.position.y - 1.2 * nut.scale.x, 0).project(camera);
-  hint.style.transform = `translate(${(hintPos.x * .5 + .5) * hero.clientWidth}px, ${(-hintPos.y * .5 + .5) * hero.clientHeight}px) translate(-50%, 0)`;
+  let hintY = (-hintPos.y * .5 + .5) * hero.clientHeight;
+  if (hintY + hint.offsetHeight > hintBand.bottom) hintY = Math.max(hintBand.top, hintBand.bottom - hint.offsetHeight);
+  hint.style.transform = `translate(${(hintPos.x * .5 + .5) * hero.clientWidth}px, ${hintY}px) translate(-50%, 0)`;
   hint.classList.toggle('is-away', sp > .15 || ei < 1);
   renderer.render(scene, camera);
 }

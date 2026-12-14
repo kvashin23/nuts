@@ -588,3 +588,10 @@ main { overflow-x: clip; }
 .prose .mslider__caption { display: flex; gap: 10px; align-items: baseline; margin: 10px 0 0; font-size: 14px; line-height: 1.45; color: var(--muted); font-style: italic; min-height: 1.45em; }
 .prose .mslider__caption::before { content: ""; flex: 0 0 18px; height: 1px; background: var(--orange); transform: translateY(-4px); }
 .prose .mslider__caption[hidden] { display: none; }
+
+/* audit 14.12: text for screen readers only (list pages get an h2 between the h1 and the card titles) */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+/* audit 14.12: the light links in the orange footer were 1.8:1 against it — black like the rest of the footer;
+   (small orange labels on light sections: see style.css) */
+.footer__links a { color: rgba(0,0,0,.72); }
+.footer__links a:hover { color: #000; text-decoration: underline; text-underline-offset: 3px; }
