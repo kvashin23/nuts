@@ -595,3 +595,19 @@ main { overflow-x: clip; }
    (small orange labels on light sections: see style.css) */
 .footer__links a { color: rgba(0,0,0,.72); }
 .footer__links a:hover { color: #000; text-decoration: underline; text-underline-offset: 3px; }
+/* audit 14.12 (К1): "Задача → Что сделали → Результат" strip at the top of a case */
+.case-sum { display: grid; grid-template-columns: 1fr 1fr 1.15fr; gap: 0; margin: 0 var(--pad) clamp(28px, 4vw, 48px); border: 1px solid var(--line); border-radius: 20px; background: var(--ink); overflow: hidden; }
+.case-sum--two { grid-template-columns: 1fr 1fr; }
+.case-sum__col { padding: clamp(20px, 2.4vw, 32px); display: flex; flex-direction: column; gap: 12px; }
+.case-sum__col + .case-sum__col { border-left: 1px solid var(--line); }
+.case-sum__col > b { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+.case-sum__col p { margin: 0; font-size: 16px; line-height: 1.5; color: var(--white); text-wrap: pretty; }
+.case-sum__col--res { background: linear-gradient(160deg, rgba(255,90,20,.14), rgba(255,90,20,0) 70%); }
+.case-sum__col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.case-sum__col li { display: flex; flex-direction: column; gap: 2px; }
+.case-sum__v { font-family: var(--f-display); font-weight: 800; font-size: clamp(22px, 2.2vw, 30px); line-height: 1.1; letter-spacing: -.02em; color: var(--orange); font-variant-numeric: tabular-nums; }
+.case-sum__col li span + span { font-size: 14px; line-height: 1.4; color: rgba(244,242,238,.72); }
+@media (max-width: 900px) {
+  .case-sum, .case-sum--two { grid-template-columns: 1fr; }
+  .case-sum__col + .case-sum__col { border-left: 0; border-top: 1px solid var(--line); }
+}

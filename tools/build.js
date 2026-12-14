@@ -42,7 +42,7 @@ const strip = html => { const d = document.createElement('div'); d.innerHTML = h
 const cut = (s, n) => (s.length > n ? s.slice(0, n).replace(/\s+\S*$/, '') + '…' : s);
 const log = m => { document.getElementById('log').textContent += m + '\n'; };
 
-let D, FILES, PRICES, SEO, pages = {};
+let D, FILES, PRICES, SEO, RESULTS = {}, pages = {};
 
 /* ---------- addresses ---------- */
 // Templates speak in short "flat" names (cases/<slug>.html, services/<key>.html, blog/<slug>.html, about.html…);
@@ -254,6 +254,24 @@ function chapters(html, firstTitle) {
 const shy = text => esc(text); // client edits 25.11: no word breaks in headings at all — main.js shrinks long words instead
 // the old CMS glued the project props and buttons onto the task text
 const cleanTask = t => (t || '').replace(/\s*(Сфера|Сайт|Дата)\s.*$/s, '').replace(/\s*(Заказать проект|Задать вопрос).*$/s, '').trim();
+// audit 14.12 (К1): "Задача → Что сделали → Результат" at the top of every case.
+// data/case-results.json holds hand-checked lines taken from the case texts; without an entry the task comes
+// from the case and "what we did" lists the case's own chapter titles (no result column — nothing is invented)
+const GENERIC_CHAPTER = /^(о проекте|о клиенте|о компании|клиент|компания|сфера|задач|цел[иь]|результат|итог|заключение|вместо заключения|резюме|оглавление|сроки|хотите больше|подводя|подвед[её]м|описание проекта|специфика|что (мы )?сделали|что было|что внутри|что в итоге|проблем|статистика|введение|предыстория|вводные|этапы|динамика|позиции|трафик|визиты|пс |решение|идея|первый сайт|для чего|зачем|\d+\.)/i;
+function caseSummary(c, task, list, body = "") {
+  const r = RESULTS[c.slug] || {};
+  const t = r.task || cut(task, 220);
+  const sub = [...body.matchAll(/<h[34][^>]*>([\s\S]*?)<\/h[34]>/g)].map(m => strip(m[1]).trim());
+  const titles = [...list.map(x => x.title), ...sub].map(x => x.replace(/[:.]$/, '')).filter(x => x && !GENERIC_CHAPTER.test(x) && !/\?$/.test(x) && x.length < 60);
+  const did = r.did || (new Set(titles).size >= 3 ? [...new Set(titles)].slice(0, 5).join(' · ') : '');
+  const res = r.result || [];
+  if (!t || (!did && !res.length)) return '';
+  return `<section class="case-sum${res.length ? '' : ' case-sum--two'}" data-in aria-label="Кратко о проекте">
+  <div class="case-sum__col"><b>Задача</b><p>${esc(t)}</p></div>
+  ${did ? `<div class="case-sum__col"><b>Что сделали</b><p>${esc(did)}</p></div>` : ''}
+  ${res.length ? `<div class="case-sum__col case-sum__col--res"><b>Результат</b><ul>${res.map(([v, l]) => `<li><span class="case-sum__v">${esc(v)}</span><span>${esc(l)}</span></li>`).join('')}</ul></div>` : ''}
+</section>`;
+}
 /* ---------- case texts: layout fixes on top of the 1:1 import (client edits 03.12) ---------- */
 // cases whose subheadings become chapters ("вынести заголовки в H2")
 const PROMOTE_H3 = new Set(['razrabotka-sayta-dlya-the-coffee-soldiers', 'razrabotka-sayta-golosovaniya-doroga-na-yaltu', 'sayt-dlya-event-agenstva-big-show-company']);
@@ -751,7 +769,9 @@ async function buildCases() {
       const sameCat = cases.filter(x => x.cat === c.cat && x !== c);
       const similar = [...c.similar.map(u => cases.find(x => x.url === u)).filter(Boolean), ...sameCat].filter((x, k, arr) => arr.indexOf(x) === k).slice(0, 3);
       const nextC = cases.slice(i + 1).find(x => x.cat === c.cat) || sameCat[0];
-      main = hero({ crumbs: [['cases/index.html', 'Кейсы'], [`projects/${catDir(c.cat)}/`, CASE_CATS[c.cat]]], tags: `<span class="is-hot">${CASE_CATS[c.cat]}</span>${c.props['Сфера'] ? `<span>${esc(c.props['Сфера'])}</span>` : ''}`, title: c.title, lead: task, sm: longTitle(c.title), half: HALF_TITLE.has(c.slug) }) + `
+      const sum = caseSummary(c, task, list, body);
+      main = hero({ crumbs: [['cases/index.html', 'Кейсы'], [`projects/${catDir(c.cat)}/`, CASE_CATS[c.cat]]], tags: `<span class="is-hot">${CASE_CATS[c.cat]}</span>${c.props['Сфера'] ? `<span>${esc(c.props['Сфера'])}</span>` : ''}`, title: c.title, lead: sum ? '' : task, sm: longTitle(c.title), half: HALF_TITLE.has(c.slug) }) + `
+${sum}
 <div class="facts" data-in>
   ${facts.slice(0, 4).map(([k, v]) => `<div class="fact"><b>${esc(k)}</b>${k === 'Сайт' && /^https?:/.test(v) ? `<a href="${esc(v)}" target="_blank" rel="noopener nofollow" data-cursor="hover">${esc(v.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''))} ↗</a>` : `<span>${esc(v)}</span>`}</div>`).join('\n  ')}
 </div>
@@ -969,7 +989,7 @@ function buildAbout() {
     <div class="chapter__head"><span class="chapter__n">01</span><h2>Кто мы</h2></div>
     <div class="chapter__body prose">
       <p><strong>Nuts Digital Agency — команда, влюблённая в интернет-маркетинг.</strong> Маркетологи, программисты, SEO-специалисты, дизайнеры и аналитики — 18 человек, готовых включиться в ваш проект уже сейчас.</p>
-      <p>Мы занимаемся продвинутым интернет-маркетингом 24/7: веб-разработка, медийная реклама, продвижение и поддержка сайтов, стратегии, рост прибыли и управление репутацией.</p>
+      <p>Мы занимаемся интернет-маркетингом полного цикла: веб-разработка, медийная реклама, продвижение и поддержка сайтов, стратегии, рост прибыли и управление репутацией.</p>
     </div>
   </article>
   <article class="chapter">
@@ -1126,6 +1146,7 @@ async function run() {
   D = await (await fetch('../data/content.json?' + Date.now())).json();
   FILES = new Set(await (await fetch('../data/files.json?' + Date.now())).json());
   PRICES = await (await fetch('../data/prices.json?' + Date.now())).json();
+  RESULTS = await (await fetch('../data/case-results.json?' + Date.now())).json();
   SEO = await (await fetch('../data/seo.json?' + Date.now())).json();
   PAGES = await (await fetch('../data/pages.json?' + Date.now())).json();
   log(`content: ${D.cases.length} cases, ${D.services.length} services, ${D.articles.length} articles, ${Object.keys(PAGES).length} company pages`);
