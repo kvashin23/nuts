@@ -217,7 +217,7 @@
 .factor b { display: block; margin-bottom: 6px; font-family: var(--f-display); font-size: 17px; color: var(--white); }
 .article__aside { align-self: start; position: sticky; top: 110px; }
 .aside-card { border-radius: var(--r); padding: 28px; background: var(--grad); color: #000; display: flex; flex-direction: column; gap: 16px; }
-.aside-card h3 { margin: 0; font-family: var(--f-display); font-weight: 900; font-size: 24px; line-height: 1; text-transform: uppercase; letter-spacing: -.03em; }
+.aside-card h2, .aside-card h3 { margin: 0; font-family: var(--f-display); font-weight: 900; font-size: 24px; line-height: 1; text-transform: uppercase; letter-spacing: -.03em; }
 .aside-card p { margin: 0; font-weight: 600; font-size: 15px; }
 .aside-card .btn { background: #000; color: var(--white); justify-content: center; }
 .aside-card .btn::before { background: var(--white); }
@@ -610,4 +610,27 @@ main { overflow-x: clip; }
 @media (max-width: 900px) {
   .case-sum, .case-sum--two { grid-template-columns: 1fr; }
   .case-sum__col + .case-sum__col { border-left: 0; border-top: 1px solid var(--line); }
+}
+/* Д2 (audit 14.12): cards without a description ("Ещё о компании") — no empty gap under the heading */
+.kinds .kind:not(:has(p)) { min-height: 0; }
+.kinds .kind:not(:has(p)) h3 { margin-top: 18px; }
+.kinds .kind:not(:has(p)) .kind__term { margin-top: 28px; }
+/* Д8 (audit 14.12): pictures now carry width/height — keep their proportions wherever CSS limits the width */
+.prose img { height: auto; }
+/* Д5 (audit 14.12): contents of a long service page */
+.svc-toc { margin: clamp(28px, 4vw, 48px) var(--pad) 0; padding: clamp(18px, 2vw, 26px) clamp(20px, 2.4vw, 32px); border: 1px solid var(--line); border-radius: 20px; background: var(--ink); }
+.svc-toc > b { display: block; margin-bottom: 14px; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+.svc-toc ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; counter-reset: toc; }
+.svc-toc li { counter-increment: toc; }
+.svc-toc a { display: inline-flex; gap: 8px; align-items: baseline; padding: 9px 16px; border: 1px solid var(--line); border-radius: 99px; font-size: 14px; font-weight: 600; color: var(--white); transition: border-color .3s, color .3s; }
+.svc-toc a::before { content: counter(toc, decimal-leading-zero); font-size: 11px; color: var(--orange); font-weight: 700; }
+.svc-toc li.is-x a::before { content: "→"; }
+.svc-toc li:last-child a { background: var(--orange); border-color: var(--orange); color: #000; }
+.svc-toc li:last-child a::before { color: #000; }
+.svc-toc a:hover { border-color: var(--orange); color: var(--orange); }
+.svc-toc li:last-child a:hover { color: #000; }
+.chapter, #svc-cases, #brief { scroll-margin-top: 96px; }
+@media (max-width: 700px) {
+  .svc-toc ol { flex-direction: column; flex-wrap: nowrap; gap: 6px; }
+  .svc-toc a { display: flex; border-radius: 14px; }
 }

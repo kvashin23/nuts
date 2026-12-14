@@ -42,7 +42,7 @@ const strip = html => { const d = document.createElement('div'); d.innerHTML = h
 const cut = (s, n) => (s.length > n ? s.slice(0, n).replace(/\s+\S*$/, '') + '…' : s);
 const log = m => { document.getElementById('log').textContent += m + '\n'; };
 
-let D, FILES, PRICES, SEO, RESULTS = {}, pages = {};
+let D, FILES, PRICES, SEO, RESULTS = {}, SIZES = {}, SEO_FIX = {}, pages = {};
 
 /* ---------- addresses ---------- */
 // Templates speak in short "flat" names (cases/<slug>.html, services/<key>.html, blog/<slug>.html, about.html…);
@@ -56,6 +56,18 @@ const OLD_DIR = Object.fromEntries(Object.entries(CAT_DIR).map(([k, v]) => [v, k
 // the address a page had on the old site: data/seo.json keeps its title, description and H1 under it
 const oldOut = out => out.replace(/^projects\/([^/]+)\//, (all, d) => (OLD_DIR[d] ? `projects/${OLD_DIR[d]}/` : all));
 const seoOf = out => SEO.pages['/' + oldOut(out)];
+// SEO1 (audit 14.12, agency rules): title up to 60 characters, no dash, the brand « | Nuts» at the end only if it fits;
+// data/seo-fix.json overrides the old site's title and description where they broke the rules or repeated each other
+const BRAND_TAIL = /\s*(?:[-—–|:]\s*)?(?:кейс\s+)?(?:NUTS|Nuts)(?: Digital)?(?: Agency| agency)?\s*$/;
+function seoMeta(out, title, desc) {
+  const fix = SEO_FIX['/' + out] || {};
+  let t = (fix.title || title || '').replace(/^Кейс\s+(?:Nuts Digital\s+)?[-—–]\s*/, '');
+  // "…в Nuts Agency", "…от компании Nuts": the brand is part of the sentence, keep it there as "Nuts"
+  const inPhrase = /\s(?:в|от|с|у|компании|агентства)\s+(?:NUTS|Nuts)(?: Digital)?(?: Agency| agency)?\s*$/i.test(t);
+  t = t.replace(BRAND_TAIL, inPhrase ? ' Nuts' : '').replace(/\s+[-—–]\s+/g, ': ').trim();
+  if (!inPhrase && (t + ' | Nuts').length <= 60) t += ' | Nuts';
+  return { title: t, desc: fix.description || desc };
+}
 const caseUrl = c => `projects/${catDir(c.cat)}/${c.slug}/`;
 const postUrl = a => `articles/${lowerCat(a.cat)}/${a.slug}/`;
 const svcUrl = key => { const s = D.services.find(x => (x.slug || x.section) === key); return s ? `services/${s.section}/${s.slug ? s.slug + '/' : ''}` : null; };
@@ -106,6 +118,8 @@ function normalize(html, isCase) {
   root.querySelectorAll('img').forEach(img => {
     const f = img.getAttribute('src').replace('assets/content/', '');
     if (!FILES.has(f)) (img.closest('figure') || img).remove();
+    // Д8 (audit 14.12): real pixel size from data/img-sizes.json, so the page does not jump while pictures load
+    else if (SIZES[f] && !img.hasAttribute('width')) { img.setAttribute('width', SIZES[f][0]); img.setAttribute('height', SIZES[f][1]); }
   });
   root.querySelectorAll('figure').forEach(f => { if (!f.querySelector('img,iframe')) f.remove(); });
   // old in-page TOCs: lists made only of bold items
@@ -502,6 +516,7 @@ function renderPage({ out, title, desc, active, main, before = '', image, base, 
   // the old site's title and description win: search engines already know the pages by them
   if (meta && meta.title) title = meta.title;
   if (meta && meta.description) desc = meta.description;
+  ({ title, desc } = seoMeta(out, title, desc));
   const url = SITE + out;
   const og = SITE + (image || 'assets/og.png');
   const robots = INDEX ? '' : '\n  <meta name="robots" content="noindex, nofollow">';
@@ -643,18 +658,22 @@ const ctaBand = (t = 'Есть крепкий орешек? Расколем') =
 
 const chapterHtml = list => `
 <section class="chapters">
-${list.map((ch, i) => `  <article class="chapter">
+${list.map((ch, i) => `  <article class="chapter" id="ch-${i + 1}">
     <div class="chapter__head"><span class="chapter__n">${String(i + 1).padStart(2, '0')}</span><h2>${shy(ch.title)}</h2></div>
     <div class="chapter__body prose">${ch.html}</div>
   </article>`).join('\n')}
 </section>`;
+// Д5 (audit 14.12): contents at the top of a long service page — its chapters, then the cases and the brief
+const svcToc = (list, hasCases) => `<nav class="svc-toc" data-in aria-label="Содержание страницы">
+  <b>На странице</b>
+  <ol>${list.map((ch, i) => `<li><a href="#ch-${i + 1}">${esc(ch.title)}</a></li>`).join('')}${hasCases ? '<li class="is-x"><a href="#svc-cases">Кейсы</a></li>' : ''}<li class="is-x"><a href="#brief">Обсудить задачу</a></li></ol>
+</nav>`;
 
 const BRIEF = `
 <section class="contact section" id="brief">
   <div class="contact__bg" aria-hidden="true">NUTS</div>
   <div class="contact__grid">
     <div class="contact__left">
-      <span class="eyebrow">Бриф</span>
       <h2 class="h2 contact__title">Есть крепкий<br><span class="orange">орешек?</span></h2>
       <p class="section__sub">Расскажите о задаче — ответим в течение рабочего дня и предложим, как её расколоть.</p>
       <div class="contact__links">
@@ -711,6 +730,23 @@ const isoDate = s => {
   return undefined;
 };
 // pictures whose alt is a file name ("brandbook.jpg") get their caption or the page title instead
+// SEO3 (audit 14.12): imported texts that skip h2 (h1 of the page, then h3) get their headings one level up
+function liftHeadings(html) {
+  const d = document.createElement('div'); d.innerHTML = html;
+  const first = d.querySelector('h2, h3');
+  if (first && first.tagName === 'H3' && d.querySelector('h2')) {
+    // a text that opens with h3 before its first h2: those opening h3 become h2
+    for (const h of [...d.querySelectorAll('h2, h3')]) { if (h.tagName === 'H2') break; const n = document.createElement('h2'); [...h.attributes].forEach(a => n.setAttribute(a.name, a.value)); n.innerHTML = h.innerHTML; h.replaceWith(n); }
+    return d.innerHTML;
+  }
+  if (d.querySelector('h2') || !d.querySelector('h3')) return html;
+  d.querySelectorAll('h3, h4, h5').forEach(h => {
+    const n = document.createElement('h' + (+h.tagName[1] - 1));
+    [...h.attributes].forEach(a => n.setAttribute(a.name, a.value));
+    n.innerHTML = h.innerHTML; h.replaceWith(n);
+  });
+  return d.innerHTML;
+}
 function fixAlts(html, fallback) {
   const d = document.createElement('div'); d.innerHTML = html;
   d.querySelectorAll('img').forEach(img => {
@@ -851,6 +887,7 @@ ${subs.length ? `<section class="section section--light" style="margin-top:clamp
     </a>`).join('')}
   </div>
 </section>` : ''}
+${list.length >= 3 ? svcToc(list, rel.length > 0) : ''}
 ${list.length ? chapterHtml(list) : ''}
 ${rel.length ? `<section class="section" id="svc-cases"${list.length ? ' style="padding-top:0"' : ''}>
   <div class="section__head section__head--row"><div><span class="eyebrow">Кейсы</span><h2 class="h2">Уже <span class="orange">раскололи</span></h2></div><a href="projects/${catDir(sec.cases)}/" class="link-arrow" data-cursor="hover">Все кейсы →</a></div>
@@ -927,7 +964,7 @@ ${rest.length ? `<section class="section" style="padding-top:clamp(60px,8vw,110p
 
   for (const a of A) {
     const path = `blog/${a.slug}.html`;
-    const body = fixAlts(normalize(a.html), a.title);
+    const body = liftHeadings(fixAlts(normalize(a.html), a.title));
     const desc = cut(firstText(body), 160);
     const url = SITE + postUrl(a);
     let main = await custom(path);
@@ -956,7 +993,7 @@ ${a.cover && FILES.has(a.cover.replace('assets/content/', '')) ? `<figure class=
   </aside>
   <article class="article__body prose">${root.innerHTML}</article>
   <aside class="article__aside">
-    <div class="aside-card"><h3>Нужна помощь?</h3><p>Расскажите о задаче — предложим, как её решить.</p><a href="contacts.html#brief" class="btn magnetic" data-cursor="hover"><span>Обсудить</span></a></div>
+    <div class="aside-card"><h2>Нужна помощь?</h2><p>Расскажите о задаче — предложим, как её решить.</p><a href="contacts.html#brief" class="btn magnetic" data-cursor="hover"><span>Обсудить</span></a></div>
   </aside>
 </div>
 <section class="section">
@@ -1044,7 +1081,7 @@ function buildCompany() {
   const P = PAGES;
   const sub = (out, name, crumbs, main, ld = []) => page({ path: out, name, title: (P['/' + out] || {}).title || name, desc: (P['/' + out] || {}).description || '', active: 'about', main, ld });
   const about = ['about.html', 'О нас'];
-  const prose = html => `<section class="chapters" style="padding-top:0"><article class="chapter chapter--wide"><div class="chapter__body prose">${fixAlts(normalize(html), 'Nuts Digital Agency')}</div></article></section>`;
+  const prose = html => `<section class="chapters" style="padding-top:0"><article class="chapter chapter--wide"><div class="chapter__body prose">${liftHeadings(fixAlts(normalize(html), 'Nuts Digital Agency'))}</div></article></section>`;
   // technologies
   const tech = P['/company/partners/'];
   if (tech) {
@@ -1077,7 +1114,7 @@ function buildCompany() {
   <div class="vacancies">${vac.items.map(v => `
     <details class="vacancy">
       <summary><span class="vacancy__dep">${esc(v.department)}</span><b class="vacancy__name">${esc(v.name)}</b><span class="vacancy__pay">${esc(v.pay)}</span><i aria-hidden="true"></i></summary>
-      <div class="vacancy__body prose">${normalize(v.html)}${v.href ? `<p><a href="${'https://nuts-agency.ru' + v.href}">Страница вакансии →</a></p>` : ''}</div>
+      <div class="vacancy__body prose">${liftHeadings(normalize(v.html))}${v.href ? `<p><a href="${'https://nuts-agency.ru' + v.href}">Страница вакансии →</a></p>` : ''}</div>
     </details>`).join('')}
   </div>
 </section>` + ctaBand('Хотите к нам? Пишите'));
@@ -1109,7 +1146,8 @@ ${BRIEF}`,
 
 // homepage: index.html is hand-made; the build relinks it and writes its head from the old site's meta
 function buildHome(home) {
-  const meta = SEO.pages['/'];
+  const meta = { ...SEO.pages['/'] };
+  ({ title: meta.title, desc: meta.description } = seoMeta('', meta.title, meta.description));
   home = relink(home, 0)
     .replace(/<a href="#services"( data-cursor="hover")?>Услуги<\/a>/g, '<a href="services/"$1>Услуги</a>')
     .replace(/<a href="#about"( data-cursor="hover")?>О нас<\/a>/g, '<a href="company/"$1>О нас</a>')
@@ -1147,7 +1185,9 @@ async function run() {
   FILES = new Set(await (await fetch('../data/files.json?' + Date.now())).json());
   PRICES = await (await fetch('../data/prices.json?' + Date.now())).json();
   RESULTS = await (await fetch('../data/case-results.json?' + Date.now())).json();
+  SIZES = await (await fetch('../data/img-sizes.json?' + Date.now())).json();
   SEO = await (await fetch('../data/seo.json?' + Date.now())).json();
+  SEO_FIX = await (await fetch('../data/seo-fix.json?' + Date.now())).json();
   PAGES = await (await fetch('../data/pages.json?' + Date.now())).json();
   log(`content: ${D.cases.length} cases, ${D.services.length} services, ${D.articles.length} articles, ${Object.keys(PAGES).length} company pages`);
   fixCases(D.cases);
@@ -1171,7 +1211,10 @@ async function run() {
     : `# test copy of the site: closed for indexing (tools/build.js, INDEX = false)\nUser-agent: *\nDisallow: /\n`;
   log(`pages: ${real.length} in sitemap, ${QUEUE.filter(q => q.redirect).length} redirects`);
   let n = 0;
-  for (const [path, html] of Object.entries(pages)) {
+  for (const [path, page] of Object.entries(pages)) {
+    // Д8 (audit 14.12): card pictures from the templates get their pixel size too (CSS sets their box, the attributes only reserve the space)
+    const html = /\.html$/.test(path) ? page.replace(/<img ([^>]*?)src="([^"]*assets\/content\/([^"?]+))"([^>]*)>/g, (m, a, src, f, b) =>
+      / width=/.test(a + b) || !SIZES[f] ? m : `<img ${a}src="${src}" width="${SIZES[f][0]}" height="${SIZES[f][1]}"${b}>`) : page;
     const r = await fetch(SAVE + encodeURIComponent(path), { method: 'POST', body: html });
     if (!r.ok) log('FAIL ' + path + ' ' + (await r.text()));
     n++;

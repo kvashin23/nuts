@@ -516,3 +516,13 @@ html { color-scheme: dark; }
 .skip:focus { transform: none; }
 .brief__done { visibility: hidden; transition: clip-path .9s var(--ease), visibility 0s .9s; }
 .brief.is-sent .brief__done { visibility: visible; transition: clip-path .9s var(--ease); }
+/* audit decisions 14.12 */
+/* Д1: running lines stop under the pointer */
+.marquee:hover .marquee__track, .ticker:hover .ticker__track { animation-play-state: paused; }
+/* Д3: big orange words on the light sections — the deeper brand orange, as the small labels there */
+.section--light .orange { color: #b83a00; }
+/* Д4: service numbers on the light section were black at 50% (3.5:1) */
+.section--light .svc__n { opacity: .72; }
+/* Т6 (audit 14.12): the case link inside a service card text */
+.svc__body p a { color: inherit; text-decoration: underline; text-decoration-color: var(--orange); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.svc__body p a:hover { color: var(--orange); }

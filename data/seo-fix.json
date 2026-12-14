@@ -1,0 +1,304 @@
+{
+  "_comment": "SEO1 и К4 (аудит 14.12, решение заказчика «сейчас»): title и description по правилам агентства поверх данных старого сайта (data/seo.json). title без бренда — сборка сама добавит « | Nuts», если влезает в 60 символов; без тире. description 120–160 символов, уникальный, начинается не так, как title. Только факты из текстов страниц и кейсов.",
+  "/": {
+    "description": "Digital-агентство из Краснодара: сайты и мобильные приложения, контекстная и таргетированная реклама, SEO и SMM. 85 кейсов с 2017 года. Работаем по всей России."
+  },
+  "/articles/": {
+    "description": "Блог Nuts Digital: статьи о разработке и продвижении сайтов, SEO, интернет-рекламе, SMM и управлении проектами. Примеры из практики агентства и разборы."
+  },
+  "/articles/productivity/": {
+    "title": "Разработка сайтов: как мы работаем"
+  },
+  "/articles/productivity/frontend-i-bekend-dostupnym-yazykom/": {
+    "description": "Чем фронтенд отличается от бэкенда, объясняем простыми словами: что видит пользователь в браузере, что работает на сервере и какие языки там используются."
+  },
+  "/articles/productivity/integratsiya-sayta-s-1s/": {
+    "title": "Интеграция 1С с сайтом: для чего это нужно"
+  },
+  "/articles/prodvizhenie/": {
+    "description": "Всё, что вы хотели знать про SEO, но стеснялись спросить: продвижение сайта простым языком, гарантии, семантика и рейтинги. Статьи агентства Nuts Digital."
+  },
+  "/articles/prodvizhenie/28-mesto-v-reytinge-seo-glazami-klientov-2021/": {
+    "description": "Nuts Digital заняло 28 место в рейтинге «SEO глазами клиентов» 2021. Это единственный рейтинг, построенный на телефонном опросе клиентов агентств."
+  },
+  "/articles/prodvizhenie/prodvinut-sayt-besplatno-realno/": {
+    "title": "Продвижение сайта бесплатно: реально ли это",
+    "description": "Можно ли продвинуть сайт без бюджета или совсем дёшево и какой результат это даст. Разбираем плюсы и минусы бесплатного продвижения сайтов на практике."
+  },
+  "/articles/prodvizhenie/semanticheskoe-yadro/": {
+    "title": "Семантическое ядро: что это и как его собрать"
+  },
+  "/articles/project-management/": {
+    "title": "Управление проектами: статьи в блоге"
+  },
+  "/articles/project-management/scrum/": {
+    "title": "Scrum: методика для сложных проектов"
+  },
+  "/articles/smm/": {
+    "description": "Статьи о SMM и контенте: сервисы для быстрой работы с публикациями, основы дизайна в диджитал, история PR. Практика агентства Nuts Digital из Краснодара."
+  },
+  "/articles/smm/legko-i-bystro-servisy-dlya-raboty-s-kontentom-/": {
+    "description": "Подборка сервисов для быстрой работы с контентом: как автоматизированные инструменты упрощают подготовку публикаций и экономят время SMM-специалиста."
+  },
+  "/articles/smm/tonkaya-gran-mezhdu-pr-i-manipulyatsiey-keys-edvarda-berneysa/": {
+    "description": "Эдвард Бернейс считается отцом PR. На примере его кампаний разбираем, где проходит граница между связями с общественностью и манипуляцией мнением."
+  },
+  "/company/partners/docker/": {
+    "title": "Docker: разработка и запуск веб-приложений"
+  },
+  "/company/partners/figma/": {
+    "title": "Figma: онлайн-сервис для дизайна сайтов"
+  },
+  "/company/partners/flutter/": {
+    "title": "Flutter: фреймворк для мобильных приложений",
+    "description": "Кроссплатформенный фреймворк от Google: один проект компилируется под Android, iOS и Fuchsia. Рассказываем, чем он удобен для мобильной разработки."
+  },
+  "/company/partners/gitlab/": {
+    "title": "GitLab: сервис для работы с git-репозиториями"
+  },
+  "/company/partners/laravel/": {
+    "title": "Laravel: фреймворк для задач бизнеса"
+  },
+  "/company/partners/node-js/": {
+    "title": "Node.js: JavaScript вне браузера",
+    "description": "Платформа для серверного кода веб-страниц, веб-приложений и программ командной строки. На Node.js работают проекты Mozilla, PayPal и eBay."
+  },
+  "/company/partners/nuxt-js/": {
+    "title": "Nuxt.js: фреймворк для приложений на Vue.js"
+  },
+  "/company/partners/october-cms/": {
+    "title": "October CMS: платформа с открытым кодом"
+  },
+  "/company/partners/react-native/": {
+    "title": "React Native: приложения на JavaScript"
+  },
+  "/company/partners/restful-api/": {
+    "title": "REST API: как приложения обмениваются данными"
+  },
+  "/company/partners/teamcity/": {
+    "title": "TeamCity: сервер непрерывной интеграции кода"
+  },
+  "/company/partners/vue-js/": {
+    "title": "Vue.js: фреймворк для пользовательских интерфейсов"
+  },
+  "/company/partners/winter-cms/": {
+    "description": "Собираем сайты на Laravel с админкой October CMS: она на русском и без лишнего, в отличие от Битрикса, MODX и WordPress. Разработка сайтов в Краснодаре."
+  },
+  "/company/requisites/": {
+    "title": "Реквизиты компании Nuts Digital"
+  },
+  "/company/reviews/": {
+    "description": "Отзывы клиентов о работе с Nuts Digital: Черкизово, DOGMA, Сити-парк «Град» и другие компании. Благодарим за доверие и совместные проекты."
+  },
+  "/company/vacancy/": {
+    "description": "Вакансии digital-агентства Nuts Digital в Краснодаре: SEO, реклама, управление проектами. Офис на Красной, 155/2. Присылайте резюме, мы читаем всё."
+  },
+  "/company/vacancy/rukovoditel-proektov/": {
+    "description": "Вакансия менеджера проектов в Nuts Digital: вести разработку от идеи до сдачи, управлять командой и составлять техзадания. Офис в Краснодаре, Красная, 155/2."
+  },
+  "/company/vacancy/seo-spetsialist-seo-optimizator/": {
+    "title": "Вакансия SEO-специалиста в агентстве"
+  },
+  "/projects/": {
+    "description": "Сайты и приложения, контекстная реклама, SEO и SMM для девелоперов, клиник, ритейла и производств: задачи, решения и результаты в кейсах Nuts Digital."
+  },
+  "/projects/marketing/25-otkrytykh-salonov-za-2-goda-optimizatsiya-reklamnogo-byudzheta-na-50-franshiza-muzhskikh-salonov-/": {
+    "title": "Франшиза «Супермен»: оптимизация бюджета на 50%",
+    "description": "Контекстная и медийная реклама франшизы мужских салонов «Супермен» в Яндекс Директ: тесты офферов, минус-слова, цели Метрики и рост показов."
+  },
+  "/projects/marketing/kak-menshe-chem-za-god-nabrat-14-mln-prosmotrov-v-tiktok-/": {
+    "description": "TikTok дилерского центра «КЛЮЧАВТО» с нуля: рубрикатор из 14 рубрик, съёмки и ежемесячная аналитика. 13,9 млн просмотров и 19 600 подписчиков меньше чем за год."
+  },
+  "/projects/marketing/kak-sokratit-stoimost-podpischikov-v-4-raza-v-nishe-nedvizhimost/": {
+    "title": "Подписчики для девелопера в 4 раза дешевле",
+    "description": "Продвижение девелопера DOGMA во VK и Telegram: рекламные кампании на подписку и тесты креативов. Стоимость подписчика снизили в 4 раза, прирост вырос в 7 раз."
+  },
+  "/projects/marketing/kak-za-1-god-my-snizili-stoimost-konversii-na-59-dlya-kliniki-flebologii-i-uvelichili-kolichestvo-za/": {
+    "title": "Клиника флебологии: заявка дешевле на 59%",
+    "description": "Реклама новой клиники флебологии с нуля: Яндекс Директ, колл-трекинг, РСЯ. Стоимость заявки снизили с 2 198 до 895 ₽, заявок в месяц стало с 17 до 77."
+  },
+  "/projects/marketing/obrashcheniya-po-36-rubley-v-nishe-fitnes-klub/": {
+    "title": "Обращения по 36 ₽ для фитнес-клуба «Джиматика»",
+    "description": "Реклама фитнес-клуба «Джиматика» в Яндекс Директ, VK и MyTarget: как искали рабочие связки. Обращения по 36 ₽, стоимость заявки в пределах 450–650 ₽."
+  },
+  "/projects/marketing/reklamnaya-kampaniya-dlya-sayta-avantsto-po-remontu-avto/": {
+    "description": "Контекстная реклама автосервиса «АвантСТО»: максимум качественного трафика за бюджет клиента и еженедельная чистка нецелевых запросов."
+  },
+  "/projects/marketing/reklamnaya-kampaniya-po-dostavke-sushi-i-rollov-v-krasnodare/": {
+    "description": "Рекламная кампания доставки суши и роллов в Краснодаре: привлекаем целевых посетителей на сайт и увеличиваем количество заказов. Подробности в кейсе."
+  },
+  "/projects/marketing/reklamnaya-kampaniya-vw-keyauto-krasnodar/": {
+    "description": "Медийная кампания дилерского центра Volkswagen «КЛЮЧАВТО Краснодар» по медиаплану: карусель, тизеры, баннеры. 4 198 переходов на сайт по данным Adriver."
+  },
+  "/projects/marketing/video-o-kompanii-tochka-molochka/": {
+    "title": "Видео о компании «Точка Молочка»"
+  },
+  "/projects/seo/kompleksnoe-seo-prodvizhenie-sayta-zastroyshchika-development-yug/": {
+    "description": "Комплексное SEO сайта застройщика «Девелопмент-Юг» в Краснодаре: стратегия, доработки сайта, оптимизация мета-тегов, структуры и дизайна страниц."
+  },
+  "/projects/seo/prodvizhenie-internet-zhurnala-dlya-stomatologov-dental-magazine/": {
+    "title": "SEO-продвижение журнала Dental Magazine"
+  },
+  "/projects/seo/prodvizhenie-kliniki-sovremennoy-khirurgii/": {
+    "title": "SEO-продвижение клиники хирургии «Здрава»",
+    "description": "SEO сайта клиники современной хирургии в Краснодаре: технический аудит, доработка текстов услуг и блога, новая структура. Одна новая страница — 19 703 перехода."
+  },
+  "/projects/seo/prodvizhenie-magazina-stomatologicheskogo-oborudovaniya/": {
+    "title": "SEO магазина стоматологического оборудования",
+    "description": "Продвижение интернет-магазина стоматологического оборудования в Краснодаре: стратегия, доработки сайта, оптимизация мета-тегов и структуры каталога."
+  },
+  "/projects/seo/prodvizhenie-sayta-kliniki-santerra/": {
+    "description": "SEO медицинского сайта клиники SanTerra: за 15 месяцев переходов из поиска стало в 60 раз больше, пользователей почти в 70 раз, до 105 000 в декабре 2021."
+  },
+  "/projects/seo/prodvizhenie-sayta-mebeli-dlya-gostinits/": {
+    "description": "SEO сайта поставщика мебели для гостиниц: после разработки сайта в 2022 году взялись за продвижение по ключевым запросам. Работы и результаты в кейсе."
+  },
+  "/projects/seo/prodvizhenie-sayta-po-dostavke-sushi-v-krasnodare-chast-2/": {
+    "title": "Продвижение сайта доставки суши Sushi Fun"
+  },
+  "/projects/seo/prodvizhenie-sayta-po-remontu-sadovoy-tekhniki-everest-servis/": {
+    "title": "SEO-продвижение «Эверест Сервис»"
+  },
+  "/projects/seo/prodvizhenie-sayta-shelby-limited/": {
+    "title": "Shelby Limited: SEO-продвижение и поддержка"
+  },
+  "/projects/seo/razvitie-sayta-glavstroyblok-rf/": {
+    "description": "SEO магазина газобетона «Главстройблок»: шаблоны категорий, статьи, естественные ссылки. Посещаемость выросла в 5 раз к 2019 году, до 2 800 человек в неделю."
+  },
+  "/projects/smm/": {
+    "description": "Кейсы Nuts Digital по SMM и видео: продвижение девелоперов, винодельни, ТРЦ и бара в соцсетях, ролики о компаниях. Контент, таргет, блогеры и результаты."
+  },
+  "/projects/smm/iz-vinodelni-v-premialnyy-kurort-kak-my-vystroili-novuyu-identichnost-doliny-lefkadiya-v-sotsialnykh/": {
+    "title": "«Долина Лефкадия»: из винодельни в курорт",
+    "description": "Соцсети «Долины Лефкадия»: легенда и рубрикатор, контент, посты 3–4 раза в неделю, модерация и таргет во VK. Курорт премиального отдыха, а не только вино."
+  },
+  "/projects/smm/kompleksnoe-prodvizhenie-federalnogo-developera-dogma-v-sotsialnykh-setyakh-/": {
+    "title": "DOGMA: продвижение девелопера в соцсетях",
+    "description": "Представляем федерального девелопера DOGMA в соцсетях: посты и макеты, анимационные ролики, реклама, Дзен, работа с комментариями, блогерами и сообществами."
+  },
+  "/projects/smm/kompleksnoe-prodvizhenie-torgovo-razvlekatelnogo-tsentra-sbs-megamall/": {
+    "description": "SMM торгово-развлекательного центра «СБС Мегамолл» в Краснодаре: контент-план и планы съёмок, фото и видео, копирайтинг, ежедневные новости в соцсетях."
+  },
+  "/projects/smm/video-o-kompanii-svyazresurskuban/": {
+    "title": "Видеопортрет компании «СвязьРесурс-Кубань»",
+    "description": "Сняли видеопрезентацию компании «СвязьРесурс-Кубань» в двух роликах: о людях, на которых держится связь. Сценарий, съёмка и монтаж от Nuts Digital."
+  },
+  "/projects/web-razraborka/dizayn-mobilnogo-prilozheniya-alkoteka/": {
+    "description": "Дизайн мобильного приложения «Алкотека»: резерв товаров, бесконечная лента товаров и удобный каталог. Цели, функционал и решения в кейсе Nuts Digital."
+  },
+  "/projects/web-razraborka/kak-my-razrabotali-sayt-dlya-korporatsii-development-yug/": {
+    "title": "Мультирегиональный сайт для «Девелопмент-Юг»",
+    "description": "Каталог объектов недвижимости, поиск, фильтры и интеграции: как мы сделали сайт корпорации «Девелопмент-Юг» для удобного выбора жилья и покупки."
+  },
+  "/projects/web-razraborka/korporativnyy-portal-dlya-ilskogo-npz/": {
+    "title": "Корпоративный портал для Ильского НПЗ",
+    "description": "Разработали портал для общения отделов Ильского НПЗ: дэшборд, адресная книга, задачи и заявки между отделами. Как начинали работу и что сделали, в кейсе."
+  },
+  "/projects/web-razraborka/limpid-pools/": {
+    "description": "Новый корпоративный сайт для компании Limpid Pools: цель проекта, с чего начали и что сделали. Дизайн, разработка и техническая часть в кейсе Nuts Digital."
+  },
+  "/projects/web-razraborka/metch-professii-i-prizvaniya-karernyy-portal-dlya-cherkizovo/": {
+    "description": "Карьерный портал Группы «Черкизово» для соискателей по всей стране: вакансии, корпоративная культура и интеграция с HeadHunter. Аналитика, дизайн, разработка."
+  },
+  "/projects/web-razraborka/razrabotka-crm-sistemy-dlya-franshizy-supermen/": {
+    "description": "Новый интерфейс CRM-системы франшизы «Супермен»: исправили ошибки прежней версии и ускорили сложные запросы. Стек, дизайн и прототип в кейсе Nuts Digital."
+  },
+  "/projects/web-razraborka/razrabotka-elektronnoy-sistemy-tenderov-dlya-korporatsii-development-yug/": {
+    "title": "Электронная система тендеров «Девелопмент-Юг»",
+    "description": "Электронная торговая площадка для проведения и администрирования тендеров корпорации «Девелопмент-Юг»: аналитика, дизайн, функциональность и серверная часть."
+  },
+  "/projects/web-razraborka/razrabotka-interaktivnoy-karty-sbs-megamall/": {
+    "description": "Интерактивный план ТРК «СБС Мегамолл»: помогает заранее подготовиться к шопингу и быстро найти нужный магазин. Задача, решения и разработка в кейсе."
+  },
+  "/projects/web-razraborka/razrabotka-internet-magazina-dlya-kerasol/": {
+    "description": "Интернет-магазин Kerasol на гибкой CMS: быстрый обмен с базой и возможность подключать новые модули и разделы. Этапы проекта, требования и прототипы."
+  },
+  "/projects/web-razraborka/razrabotka-korporativnogo-sayta-dlya-agentstva-po-upravleniyu-restorannymi-proektami-pelby/": {
+    "title": "Корпоративный сайт для ресторанного агентства Pelby",
+    "description": "Сайт агентства Pelby по управлению ресторанными проектами: оцифровали услуги, структурировали кейсы и сделали ресурс понятным для будущих клиентов."
+  },
+  "/projects/web-razraborka/razrabotka-mobilnogo-prilozheniya-dlya-torgovogo-tsentra-sbs-megamoll/": {
+    "title": "Мобильное приложение для ТРК «СБС Мегамолл»",
+    "description": "Приложение ТРК «СБС Мегамолл»: события центра, билеты в кино, поиск магазина на карте и отзывы о работе комплекса. Аналитика, дизайн, стек и разработка."
+  },
+  "/projects/web-razraborka/razrabotka-mobilnogo-prilozheniya-dlya-trts-grad/": {
+    "title": "Мобильное приложение для ТРЦ «Град»",
+    "description": "Удобная навигация, персональные функции и программа лояльности: приложение для крупнейшего ТРЦ Воронежа «Сити-парк Град» от Nuts Digital."
+  },
+  "/projects/web-razraborka/razrabotka-ploshchadki-po-zakupkam-dlya-sk-semya/": {
+    "description": "Площадка закупок для СК «Семья»: автоматический сбор заявок на участие и единое пространство с информацией о закупках и подрядчиках. Аналитика и запуск."
+  },
+  "/projects/web-razraborka/razrabotka-prezentatsionnogo-sayta-s-prodvinutym-poiskom-dlya-enogram/": {
+    "title": "Сайт с продвинутым поиском для ENOGRAM",
+    "description": "Сайт винного проекта ENOGRAM: обширный каталог вин, умный поиск и эстетичный дизайн. Как строили структуру, каталог и атмосферу, рассказываем в кейсе."
+  },
+  "/projects/web-razraborka/razrabotka-promosayta-kachay-press-kachay-muzyku-/": {
+    "description": "Промосайт акции «Качай пресс! Качай музыку!» с удобной регистрацией в конкурсе и ярким дизайном по брендбукам продвигаемой продукции."
+  },
+  "/projects/web-razraborka/razrabotka-sayta-dlya-franshizy-seti-parikmakherskikh-/": {
+    "description": "Сайт франшизы парикмахерских «Супермен» вместо лендинга: визитка, которая продвигается в поиске и которой управляет сотрудник клиента. Аналитика и дизайн."
+  },
+  "/projects/web-razraborka/razrabotka-sayta-dlya-sbs-mebel-/": {
+    "title": "Сайт для мебельного центра «СБС Мебель»"
+  },
+  "/projects/web-razraborka/razrabotka-sayta-dlya-studii-koloristiki-color-me/": {
+    "title": "Адаптивный лендинг для студии Color Me"
+  },
+  "/projects/web-razraborka/razrabotka-sayta-glavstroyblok-gazobetonnye-bloki-ot-proizvoditelya/": {
+    "description": "Сайт производителя газобетонных блоков «ГлавСтройБлок» с онлайн-заказом продукции собственной торговой марки. Цели сайта и этапы создания в кейсе."
+  },
+  "/projects/web-razraborka/razrabotka-sayta-krasnodarskogo-filiala-nmits-mntk-mikrokhirurgiya-glaza-imeni-akademika-s-n-fyedoro/": {
+    "title": "Сайт краснодарского филиала МНТК «Микрохирургия глаза»",
+    "description": "Новый сайт краснодарского филиала МНТК «Микрохирургия глаза»: решили проблемы старого сайта и показали особое место МНТК в здравоохранении."
+  },
+  "/projects/web-razraborka/razrabotka-sayta-podsolnechnoe-maslo-novosergievskoe/": {
+    "description": "Лендинг подсолнечного масла «Новосергиевское» с адаптивным дизайном: одинаково хорошо смотрится на телефоне и компьютере и привлекает внешним видом."
+  },
+  "/projects/web-razraborka/razrabotka-sayta-schaumann/": {
+    "title": "Сайт для представителя Schaumann в России"
+  },
+  "/projects/web-razraborka/razrabotka-sayta-tyetka-zapekanka/": {
+    "title": "Сайт для «Тётки Запеканки»"
+  },
+  "/projects/web-razraborka/razvitie-ploshchadki-dlya-provedeniya-torgov-i-zakupok-dlya-sk-semya/": {
+    "title": "Новый функционал площадки торгов СК «Семья»",
+    "description": "Электронная система торгов в реальном времени на портале СК «Семья»: автоматизировали работу с подрядчиками и перевели закупки в цифру."
+  },
+  "/projects/web-razraborka/redizayn-i-podderzhka-sayta-development-yug/": {
+    "description": "Поддержка сайта «Девелопмент-Юг»: редизайн главной страницы, фильтр подбора квартир по параметрам и интеграция каталога с 1С."
+  },
+  "/projects/web-razraborka/sayt-dlya-mezhdunarodnoy-serii-pokernykh-turnirov-ea-poker-tour/": {
+    "description": "Сайт международной серии покерных турниров EA Poker Tour: турнирные серии, онлайн-трансляция игровых данных через kHold'em API и гибкая админ-панель."
+  },
+  "/services/": {
+    "description": "Услуги Nuts Digital: разработка сайтов и приложений, реклама в интернете, продвижение в поиске, SMM, поддержка сайтов и IT-решения для бизнеса в Краснодаре."
+  },
+  "/services/prodvigaem-v-poiskovikah/audit-sayta/": {
+    "description": "SEO-аудит сайта в Nuts Digital: находим технические и контентные ошибки и предлагаем комплексное решение по рекомендациям поисковых систем."
+  },
+  "/services/razrabatyvaem/internet-magaziny/": {
+    "description": "Заказ товара в 2 клика, интеграция с 1С и Яндекс.Маркетом, управление на 1С-Битрикс: делаем интернет-магазины под задачи вашего бизнеса."
+  },
+  "/services/reklamiryem/": {
+    "title": "Реклама сайта в интернете"
+  },
+  "/services/reklamiryem/mediynaya-reklama/": {
+    "title": "Медийная реклама в Краснодаре: настройка и ведение"
+  },
+  "/services/reklamiryem/target-reklama/": {
+    "title": "Таргетированная реклама в соцсетях",
+    "description": "Настраиваем таргетированную рекламу в соцсетях: выбираем аудиторию по критериям и готовим креативы именно для неё. Ограничений по тематике нет."
+  },
+  "/services/smm/": {
+    "title": "SMM: продвижение в социальных сетях"
+  },
+  "/services/smm/vk-klipy/": {
+    "title": "VK Клипы: короткие видео для бизнеса"
+  },
+  "/services/podderzhivaem/informatsionnaya-podderzhka-sayta/": {
+    "description": "Обновляем и поддерживаем в актуальном состоянии информацию на вашем сайте: тексты, новости, страницы. Комплексная услуга агентства Nuts Digital."
+  },
+  "/services/podderzhivaem/tekhnicheskaya-podderzhka-sayta/": {
+    "description": "Следим, чтобы сайт был доступен пользователям и всё работало. Среди клиентов поддержки: Девелопмент-ЮГ, СБС, Арт Сайд, ГлавСтройБлок."
+  }
+}
