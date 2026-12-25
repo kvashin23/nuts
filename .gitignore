@@ -1,2 +1,6 @@
 avatars/
 .tmp-import/
+
+# копии PDF для типографии, исходники рядом и в nutstalk
+.docs/promo/print/*.pdf
+.docs/promo/print/*.zip
