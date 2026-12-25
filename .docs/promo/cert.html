@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><title>Подарочный сертификат Nuts, 50 000 ₽ (210×99 мм, две стороны)</title>
+<link rel="stylesheet" href="../../vendor/fonts/fonts.css">
+<style>
+/* ?side=front|back: одна сторона, 2100×990 (10px = 1 мм, 7pt ≈ 25px, мельче не делаем). Без параметров: обе стороны.
+   Рисунок выходит за край на 3 мм (30px): запас под вылеты для PDF. Поля для ручки светлые: печатать на бумаге, где пишет ручка. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: "Manrope", sans-serif; color: #f4f2ee; background: #55524e; width: 2220px; padding: 60px; display: grid; gap: 60px; }
+body.one { width: 2100px; padding: 0; display: block; overflow: hidden; }
+.side { position: relative; width: 2100px; height: 990px; background: #0d0d0d; overflow: hidden; }
+.art { position: absolute; left: -30px; top: -30px; width: 2160px; height: 1050px; }
+.in { position: absolute; inset: 80px 90px; }
+h1, h2, .sum, .n { font-family: "Unbounded"; letter-spacing: -.01em; }
+.grad { background: linear-gradient(100deg, #ff4d00, #ff8a00 60%, #ffb000); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.fld { background: #f4f2ee; color: #0d0d0d; border-radius: 16px; height: 130px; padding: 16px 24px; font-size: 27px; font-weight: 700; line-height: 1; }
+
+.front .logo { height: 126px; display: block; }
+.front h1 { margin-top: 74px; font-weight: 800; font-size: 60px; line-height: 1.1; }
+.sum { margin: 14px 0 0 -8px; font-weight: 900; font-size: 216px; line-height: 1.12; letter-spacing: -.055em; white-space: nowrap; width: max-content; padding-right: 20px; }
+/* в Unbounded нет знака ₽: рисуем из буквы Р и черты */
+.rub { position: relative; font-style: normal; margin-left: .02em; }
+.rub::after { content: ""; position: absolute; left: -.06em; width: .6em; top: .848em; height: .08em; background: #ffa800; }
+.front .for { margin-top: 10px; font-size: 48px; font-weight: 600; }
+.front .fields { position: absolute; left: 0; bottom: 0; display: grid; grid-template-columns: 900px 300px; gap: 24px; }
+
+.back .in { display: grid; grid-template-columns: 1190px 1fr; column-gap: 100px; }
+.back h2 { font-weight: 800; font-size: 56px; line-height: 1.12; }
+.ways { list-style: none; margin-top: 34px; }
+.ways li { display: grid; grid-template-columns: 390px 1fr; align-items: center; min-height: 176px; border-top: 3px solid rgba(255,138,0,.45); }
+.ways li:last-child { border-bottom: 3px solid rgba(255,138,0,.45); }
+.n { font-weight: 800; font-size: 40px; color: #ff8a00; }
+.ways span { font-size: 38px; font-weight: 600; line-height: 1.28; }
+.terms { position: absolute; left: 0; bottom: 0; width: 1190px; font-size: 27px; font-weight: 500; line-height: 1.42; color: #d2cec7; }
+.r { display: flex; flex-direction: column; }
+.top { display: grid; grid-template-columns: 300px 1fr; gap: 34px; align-items: center; }
+.qr { width: 300px; height: 300px; border-radius: 22px; overflow: hidden; }
+.qr svg { display: block; width: 100%; height: 100%; }
+.who b { display: block; font: 800 38px/1.15 "Unbounded"; letter-spacing: -.03em; }
+.who span { display: block; margin-top: 14px; font-size: 32px; font-weight: 600; }
+.who .tg { color: #ff8a00; font-weight: 800; font-size: 36px; }
+.cta { margin-top: 40px; font-size: 38px; font-weight: 600; line-height: 1.34; }
+.r .fld { margin-top: auto; }
+</style></head><body>
+<div class="side front">
+  <svg class="art" viewBox="-30 -30 2160 1050" id="art"></svg>
+  <div class="in">
+    <img class="logo" src="../../assets/logo-light.png" alt="">
+    <h1>Подарочный сертификат</h1>
+    <div class="sum grad">50 000 <i class="rub">Р</i></div>
+    <p class="for">на сайт, рекламу или SEO для вашего бизнеса</p>
+    <div class="fields"><div class="fld">Кому</div><div class="fld">№</div></div>
+  </div>
+</div>
+<div class="side back"><div class="in">
+  <div>
+    <h2>На что потратить</h2>
+    <ul class="ways">
+      <li><b class="n">SEO</b><span>Первый месяц продвижения вашего сайта в поиске</span></li>
+      <li><b class="n">Реклама</b><span>Настройка и первый месяц ведения</span></li>
+      <li><b class="n">Сайт</b><span>50 000 ₽ в счёт разработки, если заказ от&nbsp;150&nbsp;000&nbsp;₽</span></li>
+    </ul>
+    <p class="terms">Для новых клиентов, один сертификат на компанию. Если работа стоит дороже, сертификат закрывает 50 000 ₽ от её цены. Рекламный бюджет оплачивается отдельно. На деньги не меняется, остаток не возвращается.</p>
+  </div>
+  <div class="r">
+    <div class="top"><div class="qr" id="qr"></div>
+      <div class="who"><b>Данил<br>Квашин</b><span>Руководитель Nuts</span><span class="tg">@kvashin</span></div></div>
+    <p class="cta">Напишите мне в Telegram номер сертификата. Вместе решим, на&nbsp;что его лучше потратить.</p>
+    <div class="fld">Действует до</div>
+  </div>
+</div></div>
+<script src="cert-qr.js"></script>
+<script>
+document.getElementById("qr").innerHTML = QR;
+// Орех из логотипа и дуги с прежней карточки: контуры скорлупы, расходящиеся от него
+const cx = 1740, cy = 495, shell = "M0-376C70-300 322-190 322 30 322 260 180 376 0 376S-322 260-322 30C-322-190-70-300 0-376Z";
+let s = "";
+for (let i = 7; i >= 1; i--) { const k = 1 + i * .26;
+  s += `<path d="${shell}" transform="translate(${cx} ${cy}) scale(${.8 * k})" fill="none" stroke="#ff7a14" stroke-opacity="${.62 - i * .075}" stroke-width="${4 / (.8 * k)}"/>`; }
+s += `<image href="../../assets/logo-mark-hd.png" x="${cx - 257}" y="${cy - 301}" width="515" height="602"/>`;
+// затемнение слева, чтобы дуги не спорили с текстом
+s += `<defs><linearGradient id="f"><stop offset=".5" stop-color="#0d0d0d"/><stop offset=".72" stop-color="#0d0d0d" stop-opacity="0"/></linearGradient></defs><rect x="-30" y="-30" width="2160" height="1050" fill="url(#f)"/>`;
+document.getElementById("art").innerHTML = s;
+const side = new URLSearchParams(location.search).get("side");
+if (side) { document.body.className = "one"; document.querySelectorAll(".side").forEach((e) => e.classList.contains(side) || e.remove()); }
+</script></body></html>
